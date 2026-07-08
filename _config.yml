@@ -1,0 +1,28 @@
+title: "Business Data Analytics II: ML Fundamentals"
+author: "Dr. Dave Wanik · University of Connecticut (OPIM 3511)"
+only_build_toc_files: true
+execute:
+  execute_notebooks: "off"
+html:
+  use_repository_button: true
+  home_page_in_navbar: true
+  extra_footer: |
+    <p style="font-size:0.9em;opacity:0.85"><strong>⚠️ Work in progress.</strong> These are living draft materials — actively being written and revised. Many lecture narratives are still being filled in from transcripts. This is a teaching companion, not a final or official reference.</p>
+    <p><em>OPIM 3511 — Business Data Analytics II: ML Fundamentals: Machine-learning fundamentals — from scratch and with scikit-learn. A hands-on, Python/Colab course. Built from Dr. Wanik's lecture videos and Google Colab notebooks.</em></p>
+repository:
+  url: https://github.com/drdave-teaching/opim3511-textbook
+  branch: main
+parse:
+  myst_enable_extensions:
+    - amsmath
+    - dollarmath
+    - colon_fence
+    - deflist
+sphinx:
+  config:
+    html_show_copyright: false
+    html_theme_options:
+      announcement: "📈 <strong>OPIM 3511 · Business Data Analytics II: ML Fundamentals</strong> — draft course companion (work in progress)"
+    mathjax3_config:
+      tex:
+        inlineMath: [['$', '$']]

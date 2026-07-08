@@ -1,0 +1,9 @@
+format: jb-book
+root: index
+chapters:
+  - file: module-1-python-eda
+  - file: module-2-dirty-data-regression
+  - file: module-3-features-classification
+  - file: module-4-tree-based-methods
+  - file: module-5-imbalanced-data
+  - file: module-6-interpretation-pipelines
