@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chapter 6 — Interpretation, Pipelines &amp; the Art of Modeling &#8212; Business Data Analytics II: ML Fundamentals</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'module-6-interpretation-pipelines';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE" href="module-5-imbalanced-data.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">📈 <strong>OPIM 3511 · Business Data Analytics II: ML Fundamentals</strong> — draft course companion (work in progress)</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Business Data Analytics II: ML Fundamentals</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="module-1-python-eda.html">Chapter 1 — Python Bootcamp &amp; EDA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-2-dirty-data-regression.html">Chapter 2 — Dirty Data &amp; Parametric Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-3-features-classification.html">Chapter 3 — Feature Engineering &amp; Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-4-tree-based-methods.html">Chapter 4 — Tree-Based Methods, From Scratch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-5-imbalanced-data.html">Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chapter 6 — Interpretation, Pipelines &amp; the Art of Modeling</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/module-6-interpretation-pipelines.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 6 — Interpretation, Pipelines & the Art of Modeling</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-roadmap-and-automl-tpot">6.1 The roadmap — and AutoML (TPOT)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-importance-via-permutation-testing">6.2 Feature importance via permutation testing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-the-art-of-modeling">6.3 Implementation — and the art of modeling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ice-partial-dependence-plots">6.4 ICE &amp; partial-dependence plots</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boruta-shadow-variables">6.5 Boruta (shadow) variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spot-checking-models-for-regression">6.6 Spot-checking models for regression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipelines-with-a-capital-p">6.7 Pipelines (with a capital P)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spot-checking-for-classification">6.8 Spot-checking for classification</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-pipelines-stacked-preprocessing-grid-search">6.9 Advanced pipelines: stacked preprocessing × grid search</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fun-with-widgets">6.10 Fun with widgets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-6-interpretation-pipelines-the-art-of-modeling">
+<h1>Chapter 6 — Interpretation, Pipelines &amp; the Art of Modeling<a class="headerlink" href="#chapter-6-interpretation-pipelines-the-art-of-modeling" title="Link to this heading">#</a></h1>
+<p>You can now clean data, engineer features, and fit anything from a logistic regression to a boosted ensemble. The final module is about the two skills that make that <em>valuable</em>: <strong>explaining</strong> models (permutation importance, ICE/partial-dependence plots, Boruta) and <strong>industrializing</strong> them (spot-checking, scikit-learn <strong>Pipelines</strong>, advanced grid searches — and a look at <strong>AutoML</strong>, which automates the mechanical parts and raises the bar for what <em>you</em> bring). The through-line, one more time: randomness, used deliberately, is your sharpest interpretive tool.</p>
+<section id="the-roadmap-and-automl-tpot">
+<h2>6.1 The roadmap — and AutoML (TPOT)<a class="headerlink" href="#the-roadmap-and-automl-tpot" title="Link to this heading">#</a></h2>
+<p>The master checklist for any project: read data → create features → split → scale → fit → evaluate (quantitatively <em>and</em> qualitatively) → <strong>feature importance</strong> → <strong>ICE/PDP plots</strong>. Know it cold — and know that the mechanical middle is being automated. <strong>TPOT</strong> is AutoML by <strong>genetic programming</strong>: give it X_train/y_train and a time budget (<code class="docutils literal notranslate"><span class="pre">max_time_mins</span></code> — in practice you let it run for an hour or ten) and it breeds populations of pipelines — preprocessing, feature engineering/selection, model choice, hyperparameters — evaluated by internal cross-validation. Out comes a wild <strong>stacked pipeline</strong> (polynomial features + PCA concatenated → recursive feature elimination → random forest; or KNN feeding KNN feeding KNN) that’s routinely ~10% better than your handcrafted model, exported as a ready-to-run <code class="docutils literal notranslate"><span class="pre">.py</span></code> file. Two sanity anchors: <strong>good data beats a good algorithm</strong>, and if TPOT hands you a component you don’t recognize (<code class="docutils literal notranslate"><span class="pre">ZeroCount</span></code>? <code class="docutils literal notranslate"><span class="pre">LassoCV</span></code> stacking?), <em>Google it before you present it</em>. The ecosystem is bigger than models — AutoViz for plots, Featuretools for feature engineering. If running the recipe is all you can do, AutoML takes your job; your moat is everything in the rest of this chapter.</p>
+</section>
+<section id="feature-importance-via-permutation-testing">
+<h2>6.2 Feature importance via permutation testing<a class="headerlink" href="#feature-importance-via-permutation-testing" title="Link to this heading">#</a></h2>
+<p>The question every meeting asks: <em>“Which predictors actually matter?”</em> Tree-based Gini importances are model-specific and flawed; <strong>permutation importance</strong> is <strong>model-agnostic</strong> — it works on SVMs, neural nets, anything. The logic is beautifully backwards: fit the model on X_train, freeze it, score X_test (say R² = 0.85). Now <strong>shuffle one column of X_test in place</strong> (its distribution is preserved; its <em>pattern</em> is destroyed) and re-score. Model collapses to 0.3? That column was load-bearing — <strong>important</strong>. Score barely moves (0.84)? The model never really used it — drop it, refit, and enjoy a simpler, more interpretable model. This is also the answer to “I have 500 rows and 10,000 features”: rank by importance, keep the top slice, refit.</p>
+</section>
+<section id="implementation-and-the-art-of-modeling">
+<h2>6.3 Implementation — and the art of modeling<a class="headerlink" href="#implementation-and-the-art-of-modeling" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">sklearn.inspection.permutation_importance(clf,</span> <span class="pre">X_test,</span> <span class="pre">y_test,</span> <span class="pre">n_repeats=10)</span></code>: each column gets shuffled <strong>n_repeats</strong> times (13 columns × 10 repeats = 130 model evaluations — this is what you’re paying for). Sort and box-plot: LSTAT knocks ~0.30–0.35 off R², DIS 0.18–0.25 — the <strong>spread across repeats</strong> is why one shuffle isn’t enough. Then the craft: pick a threshold (nothing below 0.1) or a count (top 5), refit on the survivors, and show the money slide — <em>“we kept the top variables, refit simpler models, and got essentially the same performance.”</em> Bosses love that; it’s <strong>parsimony</strong>. Fit it per model and compare: the linear regression leans on LSTAT/DIS/RAD, the tree on rooms, the random forest on just three predictors — <strong>different models exploit the same data differently</strong>, which is exactly why we fit several. Caveat: <strong>correlated predictors</strong> can <em>both</em> score low (the model just uses one) — check correlations before you cull.</p>
+</section>
+<section id="ice-partial-dependence-plots">
+<h2>6.4 ICE &amp; partial-dependence plots<a class="headerlink" href="#ice-partial-dependence-plots" title="Link to this heading">#</a></h2>
+<p>Importance says a variable matters; it doesn’t say <strong>how the model uses it</strong>. Enter <strong>ICE</strong> (Individual Conditional Expectation) and <strong>PDP</strong> (partial dependence) — read Christoph Molnar’s <em>Interpretable Machine Learning</em>, everyone does. Mechanics: take a feature (LSTAT, 370 unique values) and X_train (404 rows). For each row, hold everything else fixed and sweep LSTAT through all 370 values → <strong>404 gray “spaghetti” curves</strong> (one per row). The <strong>red average of all ICE curves is the PDP</strong>: on average, as LSTAT rises, predicted price falls — with the model’s learned <em>bends</em>, not a statistician’s straight line (fit a PDP on a linear model and, Easter egg, it’s perfectly straight). Practical notes: <code class="docutils literal notranslate"><span class="pre">num_grid_points=10</span></code> tames runtime (students: this is why your final project “takes forever”); plot the <strong>ICE matrix</strong> for all features <strong>with a shared y-axis</strong>; a variable can be <em>important yet have a flat PDP</em> — averaging washes out signals that cut both ways. Rooms curve up sharply past 0.4 (normalized); DIS cliff-drops then flattens — <em>that’s</em> the story for the decision-makers.</p>
+</section>
+<section id="boruta-shadow-variables">
+<h2>6.5 Boruta (shadow) variables<a class="headerlink" href="#boruta-shadow-variables" title="Link to this heading">#</a></h2>
+<p>Randomness, one step further. Take X, make a <strong>shadow copy of every column</strong> (each shuffled in place — real distributions, destroyed patterns), concatenate, fit, and compute importances. The rule: <strong>a real variable only counts if it beats the best shadow variable</strong> — if “age” can’t out-predict <em>randomized</em> age, it’s noise. Repeat 20+ times and it becomes a binomial test: a coin-flip variable gets picked ~10 of 20 times, so demand better than chance (the package’s green/blue/red = confirmed/tentative/rejected). <code class="docutils literal notranslate"><span class="pre">boruta_py</span></code>: feed it a NumPy array and a model, keep the <strong>green</strong> (dip into blue only if you’re starved for features), refit, then permutation-test again — iterate toward the features that genuinely drive prediction. Homework: pit Boruta + your hand-tuned model against AutoML on a 1,000-features × 500-rows data set.</p>
+</section>
+<section id="spot-checking-models-for-regression">
+<h2>6.6 Spot-checking models for regression<a class="headerlink" href="#spot-checking-models-for-regression" title="Link to this heading">#</a></h2>
+<p>Three tiers of modeling: (1) fit one default model + light tuning; (2) <strong>spot-checking</strong> — line up 5–6 sensible models in a for loop, defaults only, and see who’s promising; (3) AutoML. The middle tier is the everyday workhorse. The regression six: <strong>LinearRegression, Lasso</strong> (shrinks covariates out), <strong>ElasticNet</strong> (ridge/lasso blend), <strong>DecisionTree (CART), KNN, SVR</strong>. Build <code class="docutils literal notranslate"><span class="pre">models</span> <span class="pre">=</span> <span class="pre">[(&quot;LR&quot;,</span> <span class="pre">LinearRegression()),</span> <span class="pre">...]</span></code> — a list of (name, function) tuples — then one loop: 10-fold <code class="docutils literal notranslate"><span class="pre">cross_val_score</span></code> per model, <strong>same <code class="docutils literal notranslate"><span class="pre">random_state</span></code> for the folds</strong> so every model sees identical data — apples to apples (“really important when you’re comparing models”). Keep mean ± std of the (negative — sklearn minimizes) MSE; box-plot all 10 folds per model. On raw Boston data the linear regression leads. Report the <strong>average across folds</strong> as your expectation (or the worst fold if you must be conservative).</p>
+</section>
+<section id="pipelines-with-a-capital-p">
+<h2>6.7 Pipelines (with a capital P)<a class="headerlink" href="#pipelines-with-a-capital-p" title="Link to this heading">#</a></h2>
+<p>A scikit-learn <strong><code class="docutils literal notranslate"><span class="pre">Pipeline</span></code></strong> chains preprocessing and model into one object: <code class="docutils literal notranslate"><span class="pre">(&quot;ScaledKNN&quot;,</span> <span class="pre">Pipeline([(&quot;scaler&quot;,</span> <span class="pre">StandardScaler()),</span> <span class="pre">(&quot;KNN&quot;,</span> <span class="pre">KNeighborsRegressor())]))</span></code>. Re-run the spot-check with scaling inside every pipeline and the leaderboard <em>changes</em> — <strong>KNN jumps to first</strong> (distance-based models live and die by scaling). Then tune the winner: KNN’s one knob is <strong>n_neighbors</strong>; grid-search 1/3/5/7… and watch RMSE dip to a sweet spot (k=3) then climb — <strong>more complexity isn’t more accuracy</strong>. Swap in heavier artillery the same way — AdaBoost, GBM, RandomForest, ExtraTrees — the script is “very hackable”: GBM at max_depth 3, ~200 estimators wins here. This is how modeling actually gets done: no loose <code class="docutils literal notranslate"><span class="pre">train_preds_lr</span></code> variables floating around, just pipelines in a loop.</p>
+</section>
+<section id="spot-checking-for-classification">
+<h2>6.8 Spot-checking for classification<a class="headerlink" href="#spot-checking-for-classification" title="Link to this heading">#</a></h2>
+<p>Same play, classification cast: LogisticRegression, KNN, DecisionTree, <strong>GaussianNB</strong> (naive Bayes) on the breast-cancer data set, 10-fold CV, accuracy scoring. First read: logistic regression leads; the raw decision tree has accuracies sprawling from high-80s to 100% — <strong>too much spread to trust in production</strong>; prefer the consistent model. Add scaled pipelines + the ensembles (AdaBoost, GBM, RF, ExtraTrees) and <strong>AdaBoost</strong> takes the lead — highest mean, tightest IQR. Tune its <strong>learning-rate ↔ n_estimators trade-off</strong> (small rate needs more trees), and read the grid like a detective: the best combo landed on the <strong>edge of the grid</strong> (largest rate, most estimators tried) — “I’m suspicious” — so widen the net and re-run until the optimum has a buffer on both sides. Final: 95% CV accuracy, 98% on test. A spot-check notebook like this is your “boss needs something by Friday” recipe.</p>
+</section>
+<section id="advanced-pipelines-stacked-preprocessing-grid-search">
+<h2>6.9 Advanced pipelines: stacked preprocessing × grid search<a class="headerlink" href="#advanced-pipelines-stacked-preprocessing-grid-search" title="Link to this heading">#</a></h2>
+<p>Now stack <strong>multiple preprocessing steps</strong> <em>and</em> the hyperparameter grid in one shot: <code class="docutils literal notranslate"><span class="pre">Pipeline([(&quot;scl&quot;,</span> <span class="pre">StandardScaler()),</span> <span class="pre">(&quot;pca&quot;,</span> <span class="pre">PCA(0.95)),</span> <span class="pre">(&quot;clf&quot;,</span> <span class="pre">RandomForestRegressor())])</span></code>. Naming discipline makes it work: <strong>call every model <code class="docutils literal notranslate"><span class="pre">clf</span></code></strong> and reference grid keys as <strong><code class="docutils literal notranslate"><span class="pre">clf__max_depth</span></code></strong> (double underscore — the parser’s syntax). Count your models before you hit run: 3 hyperparameters × 4 values × 4 pipelines × 10 folds ≈ <strong>480 fits</strong> — that’s why it takes minutes, and why casting a <em>smart</em> net matters. Loop the grids, track <code class="docutils literal notranslate"><span class="pre">best_err</span></code>/<code class="docutils literal notranslate"><span class="pre">best_model</span></code>, and read the results: PCA <em>simplified</em> but cost information (it keeps 95% of variance — sometimes that missing 5% mattered); plain random forest wins; <strong>refit the winner on all of X_train</strong> with the chosen hyperparameters, then evaluate on test. Classification version: <strong>per-model parameter grids</strong> (logistic penalties/solvers; RF estimators/criterion/depth) instead of one lazy shared range. Two models tie at 99.1% — keep both, pick by test performance and interpretability needs. Grid searching taught a configuration (entropy, depth 10, min-leaf 5) “I don’t know if I would have chosen” by hand — that’s the point. Preprocessing menu keeps growing: polynomial features, RFE, PCA — all stackable. Go get a coffee while it runs.</p>
+</section>
+<section id="fun-with-widgets">
+<h2>6.10 Fun with widgets<a class="headerlink" href="#fun-with-widgets" title="Link to this heading">#</a></h2>
+<p>The demo that sells data science internally: <strong>Colab forms/widgets</strong> turn hyperparameters into <strong>sliders and dropdowns</strong> (<code class="docutils literal notranslate"><span class="pre">#&#64;param</span></code> decorators — criterion dropdown, max-depth slider). Hide the code, hand your boss the sliders, and let them <em>feel</em> a model change as the depth slides — then show the classification report update live. Dr. Dave uses the same trick with neural networks in the deep-learning course; it’s capstone-presentation gold for audiences who will never read the code. The honest coda: in the real world you don’t slide — you grid-search with 10-fold CV, refit the best on all of train, and confirm on test. But for making newcomers <em>care</em>? Sliders every time.</p>
+<div class="seealso dropdown admonition">
+<p class="admonition-title">🔗 Notebooks for this chapter</p>
+<ul class="simple">
+<li><p><strong>Permutation importance (regression)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/0_PermutationImportance_Regression.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/0_PermutationImportance_Regression.ipynb">GitHub</a></p></li>
+<li><p><strong>Partial dependence &amp; ICE (regression)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/1_PartialDependence_Regression.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/1_PartialDependence_Regression.ipynb">GitHub</a></p></li>
+<li><p><strong>General modeling framework — advanced</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/2_General%20Modeling%20Framework_Advanced.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/2_General%20Modeling%20Framework_Advanced.ipynb">GitHub</a></p></li>
+<li><p><strong>AutoML with TPOT</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/3_autoML%20and%20TPOT_updated.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/3_autoML%20and%20TPOT_updated.ipynb">GitHub</a></p></li>
+<li><p><strong>Regression spot-check &amp; pipelines</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%202_%20Pipelines%20for%20Spot-Checking/1_Regression_SpotCheck.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%202_%20Pipelines%20for%20Spot-Checking/1_Regression_SpotCheck.ipynb">GitHub</a></p></li>
+<li><p><strong>Advanced pipelines — regression</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%202_%20Pipelines%20for%20Spot-Checking/1a_AdvancedPipelines_Regression.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%202_%20Pipelines%20for%20Spot-Checking/1a_AdvancedPipelines_Regression.ipynb">GitHub</a></p></li>
+<li><p><strong>Classification spot-check &amp; pipelines</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%202_%20Pipelines%20for%20Spot-Checking/2_Classification_SpotCheck_and_Pipelines.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%202_%20Pipelines%20for%20Spot-Checking/2_Classification_SpotCheck_and_Pipelines.ipynb">GitHub</a></p></li>
+<li><p><strong>Pipelines + grid search — classification</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%202_%20Pipelines%20for%20Spot-Checking/2a_Pipelines_GridSearch_Classification.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%202_%20Pipelines%20for%20Spot-Checking/2a_Pipelines_GridSearch_Classification.ipynb">GitHub</a></p></li>
+<li><p><strong>Hyperparameter tuning with widgets</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%202_%20Pipelines%20for%20Spot-Checking/3_HyperparameterTuning_Widgets.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%202_%20Pipelines%20for%20Spot-Checking/3_HyperparameterTuning_Widgets.ipynb">GitHub</a></p></li>
+</ul>
+<p><em>Exercises, assignments &amp; extras:</em></p>
+<ul class="simple">
+<li><p><strong>Interpretability from scratch</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Hybrid_%20Interpretability%20%28from%20scratch%29/Interpretability%20from%20scratch.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Hybrid_%20Interpretability%20%28from%20scratch%29/Interpretability%20from%20scratch.ipynb">GitHub</a></p></li>
+<li><p><strong>SHAP values from scratch</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/4_SHAP_values_fromScratch.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/4_SHAP_values_fromScratch.ipynb">GitHub</a></p></li>
+<li><p><strong>SHAP — CA Housing regression</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/5_SHAP_CAHousing_Regression.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/5_SHAP_CAHousing_Regression.ipynb">GitHub</a></p></li>
+<li><p><strong>SHAP — wine multi-class</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/5_SHAP_WineMultiClass.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%203_%20Model%20Interpretability/5_SHAP_WineMultiClass.ipynb">GitHub</a></p></li>
+<li><p><strong>Project — insurance claims (blank)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Project_%20Insurance%20Claims/Project_InsuranceClaims_DS_blank.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Project_%20Insurance%20Claims/Project_InsuranceClaims_DS_blank.ipynb">GitHub</a></p></li>
+<li><p><strong>Project — streamflow</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Project_%20Streamflow/Project_Streamflow.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Project_%20Streamflow/Project_Streamflow.ipynb">GitHub</a></p></li>
+</ul>
+</div>
+</section>
+<section id="lecture-key-points">
+<h2>📌 Lecture key points<a class="headerlink" href="#lecture-key-points" title="Link to this heading">#</a></h2>
+<p><em>Distilled takeaways from the video lectures behind this chapter — click each to expand.</em></p>
+<div class="note dropdown admonition">
+<p class="admonition-title">A roadmap of where we’ve been… and where we’re going… autoML</p>
+<ul class="simple">
+<li><p>The checklist: read → features → split → scale → fit → evaluate → <strong>importance</strong> → <strong>ICE/PDP</strong>.</p></li>
+<li><p><strong>TPOT</strong> = genetic-programming AutoML: breeds pipelines (preprocessing + model + hyperparameters), exports a <code class="docutils literal notranslate"><span class="pre">.py</span></code>; ~10% better, hands-off.</p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">max_time_mins</span></code>; CV happens on X_train internally; <strong>good data &gt; good algorithm</strong>.</p></li>
+<li><p>Google whatever it hands you (ZeroCount, stacked LassoCV) <em>before</em> the meeting; AutoViz/Featuretools automate the rest.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Introduction to Feature Importance via Permutation Testing</p>
+<ul class="simple">
+<li><p><strong>Model-agnostic</strong>: freeze the fitted model, <strong>shuffle one X_test column in place</strong>, re-score.</p></li>
+<li><p>Big score drop = important; no drop = the model never used it — drop and refit simpler.</p></li>
+<li><p>Distribution preserved, <strong>pattern destroyed</strong> — that’s the trick.</p></li>
+<li><p>The cure for “500 rows, 10,000 features.”</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Permutation importance implementation and the art of modeling</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">permutation_importance(clf,</span> <span class="pre">X_test,</span> <span class="pre">y_test,</span> <span class="pre">n_repeats=10)</span></code> → columns × repeats model evaluations; box-plot the spread.</p></li>
+<li><p>Threshold or top-N → refit → “same performance, simpler model” — <strong>parsimony</strong> wins meetings.</p></li>
+<li><p>Different models lean on different variables (LR: LSTAT/DIS/RAD; RF: ~3 predictors).</p></li>
+<li><p><strong>Correlated predictors can both score low</strong> — check correlation before culling.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Partial Dependence Plot (for regression)</p>
+<ul class="simple">
+<li><p>Importance ≠ mechanism: <strong>ICE</strong> sweeps one feature across its values per row (gray spaghetti); <strong>PDP = the average</strong> (red).</p></li>
+<li><p>404 rows × 370 unique values = the temp matrix; <code class="docutils literal notranslate"><span class="pre">num_grid_points</span></code> tames runtime.</p></li>
+<li><p>A variable can be <strong>important with a flat PDP</strong> — averaging washes out two-way signals.</p></li>
+<li><p>ICE matrix with a <strong>shared y-axis</strong>; linear models yield perfectly straight PDPs.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Boruta (shadow) variables</p>
+<ul class="simple">
+<li><p>Shadow = every column copied and <strong>shuffled in place</strong>; concatenate and fit.</p></li>
+<li><p>A real feature counts only if it <strong>beats the best shadow</strong>; repeat ≥20× → binomial better-than-chance test.</p></li>
+<li><p>Keep <strong>green</strong> (confirmed), consider blue (tentative), drop red.</p></li>
+<li><p>Iterate Boruta → refit → permutation importance toward the features that truly drive prediction.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Spot-checking models for regression</p>
+<ul class="simple">
+<li><p>Spot-check = 5–6 default models in a for loop: LR, Lasso, ElasticNet, CART, KNN, SVR.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">models</span> <span class="pre">=</span> <span class="pre">[(name,</span> <span class="pre">fn),</span> <span class="pre">...]</span></code> + 10-fold <code class="docutils literal notranslate"><span class="pre">cross_val_score</span></code>; <strong>same random_state = same folds = apples to apples</strong>.</p></li>
+<li><p>sklearn scores are negative (it minimizes); report the fold <strong>average</strong> (or worst if conservative).</p></li>
+<li><p>Box-plot all folds per model before crowning a winner.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Pipelines for spot-checking models</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">Pipeline</span></code></strong> = preprocessing + model in one object; scaling inside changed the winner (<strong>KNN</strong>, distance-based).</p></li>
+<li><p>Tune the winner: n_neighbors dips to a sweet spot then climbs — complexity ≠ accuracy.</p></li>
+<li><p>Hot-swap ensembles (AdaBoost/GBM/RF/ExtraTrees) into the same loop — “very hackable.”</p></li>
+<li><p>Pipelines replace loose prediction variables — this is production hygiene.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Spot-check models for classification</p>
+<ul class="simple">
+<li><p>Classification six-pack: LogReg, KNN, DT, GaussianNB (+ scaled ensembles) with 10-fold CV accuracy.</p></li>
+<li><p>Prefer <strong>consistent</strong> models over high-spread ones (raw DT: high-80s→100% = untrustworthy).</p></li>
+<li><p>AdaBoost won: highest mean, tightest IQR; tune the <strong>learning-rate ↔ estimators</strong> trade-off.</p></li>
+<li><p>Best combo on the <strong>grid edge? Be suspicious</strong> — widen and re-run until the optimum has a buffer.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Advanced pipelines for regression</p>
+<ul class="simple">
+<li><p>Stack steps: scaler → <strong>PCA</strong> → model; grid keys are <strong><code class="docutils literal notranslate"><span class="pre">clf__param</span></code></strong> (double underscore; name every model <code class="docutils literal notranslate"><span class="pre">clf</span></code>).</p></li>
+<li><p>Count the fits: 4 values × 3 params × 4 pipelines × 10 folds ≈ <strong>480 models</strong> — that’s the runtime.</p></li>
+<li><p>PCA simplified but lost information here; plain RF won — <strong>refit the winner on all of X_train</strong>, then test.</p></li>
+<li><p>Add polynomial features / RFE to the stack as you like.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Advanced pipelines for classification problems</p>
+<ul class="simple">
+<li><p><strong>Per-model parameter grids</strong> (LogReg penalties/solvers; RF estimators/criterion/depth) beat one lazy shared range.</p></li>
+<li><p>Two models at 99.1%? Keep both — choose by test performance and interpretability need.</p></li>
+<li><p>The grid found a config “I don’t know if I would have chosen” — that’s why you search.</p></li>
+<li><p>Line up pipeline ↔ grid ↔ name carefully; then go get a coffee.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Fun with widgets for hyperparameter tuning</p>
+<ul class="simple">
+<li><p>Colab <code class="docutils literal notranslate"><span class="pre">#&#64;param</span></code> decorators → <strong>sliders and dropdowns</strong> for hyperparameters; hide the code, hand over the sliders.</p></li>
+<li><p>Live classification reports as the boss drags max-depth — instant intuition.</p></li>
+<li><p>Great for capstones and non-technical audiences (also used in the deep-learning course).</p></li>
+<li><p>Real work still = grid search + 10-fold CV + refit + test; widgets are for the <em>demo</em>.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="module-5-imbalanced-data.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-roadmap-and-automl-tpot">6.1 The roadmap — and AutoML (TPOT)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-importance-via-permutation-testing">6.2 Feature importance via permutation testing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-and-the-art-of-modeling">6.3 Implementation — and the art of modeling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ice-partial-dependence-plots">6.4 ICE &amp; partial-dependence plots</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boruta-shadow-variables">6.5 Boruta (shadow) variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spot-checking-models-for-regression">6.6 Spot-checking models for regression</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pipelines-with-a-capital-p">6.7 Pipelines (with a capital P)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spot-checking-for-classification">6.8 Spot-checking for classification</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-pipelines-stacked-preprocessing-grid-search">6.9 Advanced pipelines: stacked preprocessing × grid search</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fun-with-widgets">6.10 Fun with widgets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr. Dave Wanik · University of Connecticut (OPIM 3511)
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

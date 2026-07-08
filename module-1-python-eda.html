@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chapter 1 — Python Bootcamp &amp; EDA &#8212; Business Data Analytics II: ML Fundamentals</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'module-1-python-eda';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Chapter 2 — Dirty Data &amp; Parametric Models" href="module-2-dirty-data-regression.html" />
+    <link rel="prev" title="Business Data Analytics II: ML Fundamentals" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">📈 <strong>OPIM 3511 · Business Data Analytics II: ML Fundamentals</strong> — draft course companion (work in progress)</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Business Data Analytics II: ML Fundamentals</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chapter 1 — Python Bootcamp &amp; EDA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-2-dirty-data-regression.html">Chapter 2 — Dirty Data &amp; Parametric Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-3-features-classification.html">Chapter 3 — Feature Engineering &amp; Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-4-tree-based-methods.html">Chapter 4 — Tree-Based Methods, From Scratch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-5-imbalanced-data.html">Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-6-interpretation-pipelines.html">Chapter 6 — Interpretation, Pipelines &amp; the Art of Modeling</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/module-1-python-eda.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 1 — Python Bootcamp & EDA</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#welcome-to-the-course">1.1 Welcome to the course</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-building-blocks-comments-numbers-math">1.2 Python building blocks: comments, numbers &amp; math</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#booleans-strings-legal-variable-names">1.3 Booleans, strings &amp; legal variable names</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-structures-lists-dictionaries">1.4 Data structures: lists &amp; dictionaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hands-on-reading-a-spreadsheet-first-looks">1.5 Hands-on: reading a spreadsheet &amp; first looks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-types-summary-statistics-quantiles">1.6 Data types, summary statistics &amp; quantiles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-dataframes-position-condition-loc-iloc">1.7 Slicing DataFrames: position, condition, loc &amp; iloc</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boston-housing-eda-three-ways-to-read-data">1.8 Boston Housing EDA: three ways to read data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#statistics-percentiles-flag-variables">1.9 Statistics, percentiles &amp; flag variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-by-pivot-tables-correlation">1.10 Group-by, pivot tables &amp; correlation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plots-histograms-box-plots-kde-the-scatter-matrix">1.11 Plots: histograms, box plots, KDE &amp; the scatter matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-1-python-bootcamp-eda">
+<h1>Chapter 1 — Python Bootcamp &amp; EDA<a class="headerlink" href="#chapter-1-python-bootcamp-eda" title="Link to this heading">#</a></h1>
+<p>Welcome to <strong>OPIM 3511 — Business Data Analytics II: ML Fundamentals</strong>. The course takes you from Python language basics all the way to tree-based models built <strong>from scratch</strong>, sampling methodologies, model interpretability, and production pipelines. But everything starts here: learning enough Python to be dangerous, then immediately putting it to work on real spreadsheet data — reading files, slicing rows and columns, computing statistics, and telling a story with an <strong>exploratory data analysis (EDA)</strong>. Dr. Dave’s philosophy: don’t noodle on toy logic puzzles — <em>“crack into a data set and tell me something about it.”</em></p>
+<section id="welcome-to-the-course">
+<h2>1.1 Welcome to the course<a class="headerlink" href="#welcome-to-the-course" title="Link to this heading">#</a></h2>
+<p>Five modules: (1) Python basics through EDA; (2) advanced EDA and <strong>linear models</strong> — fitting, interpreting, and evaluating classification and regression; (3) <strong>tree-based models from scratch</strong> — decision trees, random forests, boosting, plus hyperparameter tuning; (4) the <strong>essentials to thrive as a data scientist</strong> — sampling methodologies, model interpretability (permutation importance, partial dependence); (5) an engaging closing project. The field evolves fast — every semester the course adds more.</p>
+</section>
+<section id="python-building-blocks-comments-numbers-math">
+<h2>1.2 Python building blocks: comments, numbers &amp; math<a class="headerlink" href="#python-building-blocks-comments-numbers-math" title="Link to this heading">#</a></h2>
+<p>Two ways to learn Python: the <strong>building blocks</strong> (data types, comments, variable names, data structures) and <strong>getting your hands dirty</strong> with spreadsheet data. Start with the blocks — like any language, get your bearings, <em>then</em> experiment wildly. Best practice tip: take a copy of the notebook, <strong>delete all the code cells, and re-type them</strong> while the video plays — do 15 minutes a day and in two weeks it’s part of your skill set; eventually the syntax must “come out of your fingertips.”</p>
+<p>Mechanics: connect the Colab runtime, save the notebook to your Drive, and enjoy the Easter egg — <strong><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">this</span></code></strong> prints the <em>Zen of Python</em> (“Explicit is better than implicit… If the implementation is hard to explain, it’s probably a bad idea”). <strong>Comments</strong> start with <code class="docutils literal notranslate"><span class="pre">#</span></code> (they format green and don’t run). <strong><code class="docutils literal notranslate"><span class="pre">print()</span></code></strong> is a function — round brackets, with a <strong>string</strong> inside (red text, quotation marks; <code class="docutils literal notranslate"><span class="pre">print(hello</span> <span class="pre">world)</span></code> without quotes makes Python hunt for variables named <code class="docutils literal notranslate"><span class="pre">hello</span></code> and <code class="docutils literal notranslate"><span class="pre">world</span></code>). The three basic data types: <strong>numbers</strong>, <strong>booleans</strong>, and <strong>strings</strong>. Numbers split into <strong>int</strong> (no decimal) and <strong>float</strong> (decimal); one <code class="docutils literal notranslate"><span class="pre">=</span></code> <strong>assigns</strong> (<code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">=</span> <span class="pre">a</span> <span class="pre">+</span> <span class="pre">b</span></code>), two <code class="docutils literal notranslate"><span class="pre">==</span></code> <strong>tests</strong> (<code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">==</span> <span class="pre">5</span></code> → <code class="docutils literal notranslate"><span class="pre">True</span></code>). Arithmetic works like Excel, plus <code class="docutils literal notranslate"><span class="pre">**</span></code> for exponents (<code class="docutils literal notranslate"><span class="pre">3**2</span></code> is 9); only the last expression in a cell prints unless you <code class="docutils literal notranslate"><span class="pre">print()</span></code> each one, and variables persist across cells.</p>
+</section>
+<section id="booleans-strings-legal-variable-names">
+<h2>1.3 Booleans, strings &amp; legal variable names<a class="headerlink" href="#booleans-strings-legal-variable-names" title="Link to this heading">#</a></h2>
+<p><strong>Booleans</strong> are <code class="docutils literal notranslate"><span class="pre">True</span></code>/<code class="docutils literal notranslate"><span class="pre">False</span></code> — logicals. <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">==</span> <span class="pre">y</span></code> tests equality; <strong><code class="docutils literal notranslate"><span class="pre">!=</span></code></strong> means <em>not</em> equal. Use booleans for sanity checks (did my row count survive that operation?). <strong>Strings</strong> (pandas calls them <code class="docutils literal notranslate"><span class="pre">object</span></code>) live in quotes — single or double, but not mismatched (the IDE red-lines it). <code class="docutils literal notranslate"><span class="pre">len(&quot;hello000&quot;)</span></code> counts characters; <code class="docutils literal notranslate"><span class="pre">+</span></code> <strong>concatenates</strong> strings — but <code class="docutils literal notranslate"><span class="pre">&quot;hello&quot;</span> <span class="pre">+</span> <span class="pre">2</span></code> is a <strong>type mismatch</strong> (how would you add 2 to a word?), while <code class="docutils literal notranslate"><span class="pre">&quot;hello&quot;</span> <span class="pre">+</span> <span class="pre">str(2)</span></code> or using <code class="docutils literal notranslate"><span class="pre">len()</span></code>’s numeric output works. String tricks mirror Excel: <code class="docutils literal notranslate"><span class="pre">.upper()</span></code>, <code class="docutils literal notranslate"><span class="pre">.center()</span></code>, <code class="docutils literal notranslate"><span class="pre">.replace()</span></code>, <code class="docutils literal notranslate"><span class="pre">.strip()</span></code> (e.g., uppercase every column name in one line — Google it, then apply it). <strong>String substitution</strong> (<code class="docutils literal notranslate"><span class="pre">%s</span></code>, <code class="docutils literal notranslate"><span class="pre">%d</span></code>) exists; Dr. Dave uses it “about three times a year.”</p>
+<p><strong>Variable names:</strong> lowercase is always safe; <code class="docutils literal notranslate"><span class="pre">my_var</span></code>, <code class="docutils literal notranslate"><span class="pre">myVar</span></code>, <code class="docutils literal notranslate"><span class="pre">myvar2</span></code> are legal. Illegal: starting with a number (<code class="docutils literal notranslate"><span class="pre">3myvar</span></code>), dashes (<code class="docutils literal notranslate"><span class="pre">my-var</span></code>), spaces (<code class="docutils literal notranslate"><span class="pre">my</span> <span class="pre">var</span></code>), and <strong>reserved names</strong> (never name a variable <code class="docutils literal notranslate"><span class="pre">print</span></code>). No periods in names (that’s R). Keep names <em>short</em> — you’ll type <code class="docutils literal notranslate"><span class="pre">df</span></code> a thousand times; you’ll regret <code class="docutils literal notranslate"><span class="pre">my_data_set_number_one</span></code>.</p>
+</section>
+<section id="data-structures-lists-dictionaries">
+<h2>1.4 Data structures: lists &amp; dictionaries<a class="headerlink" href="#data-structures-lists-dictionaries" title="Link to this heading">#</a></h2>
+<p>Two containers, both allowing <strong>mixed data types</strong>:</p>
+<ul class="simple">
+<li><p>A <strong>list</strong> (<code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">2,</span> <span class="pre">3,</span> <span class="pre">&quot;a&quot;,</span> <span class="pre">&quot;b&quot;,</span> <span class="pre">&quot;c&quot;]</span></code>, square brackets) is sliced <strong>by position</strong> — and <strong>Python counts from zero</strong>. <code class="docutils literal notranslate"><span class="pre">x[1]</span></code> is the <em>second</em> element; <code class="docutils literal notranslate"><span class="pre">x[3:]</span></code> starts at index 3 (start included) and runs to the end; <code class="docutils literal notranslate"><span class="pre">x[:-2]</span></code> chops the last two; the <strong>endpoint is not included</strong> in ranges. Out-of-order subsets use list comprehension (later in the course).</p></li>
+<li><p>A <strong>dictionary</strong> (<code class="docutils literal notranslate"><span class="pre">{&quot;chair&quot;:</span> <span class="pre">4,</span> <span class="pre">&quot;desk&quot;:</span> <span class="pre">6}</span></code>, curly brackets) stores <strong>key: value</strong> pairs and is sliced <strong>by key</strong> — <code class="docutils literal notranslate"><span class="pre">fabrication[&quot;chair&quot;]</span></code> → 4. Order doesn’t matter; update by merging in another <code class="docutils literal notranslate"><span class="pre">{key:</span> <span class="pre">value}</span></code>.</p></li>
+</ul>
+<p>The trade-off: lists are simple but <strong>fragile</strong> — if your list gets sorted or jumbled, position-based logic silently breaks. Dictionaries don’t care about order: have the key, get the value.</p>
+</section>
+<section id="hands-on-reading-a-spreadsheet-first-looks">
+<h2>1.5 Hands-on: reading a spreadsheet &amp; first looks<a class="headerlink" href="#hands-on-reading-a-spreadsheet-first-looks" title="Link to this heading">#</a></h2>
+<p>Now the practical track. The <strong>big-three imports</strong>: <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">pandas</span> <span class="pre">as</span> <span class="pre">pd</span></code> (panel data — “Excel on steroids”), <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">numpy</span> <span class="pre">as</span> <span class="pre">np</span></code> (numeric Python), <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">matplotlib.pyplot</span> <span class="pre">as</span> <span class="pre">plt</span></code> (plots; <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">pylab</span> <span class="pre">import</span> <span class="pre">*</span></code> is a quick-and-dirty alternative that dumps everything into the namespace — sloppy but fine here). Read Google’s built-in <strong>California Housing</strong> sample (<code class="docutils literal notranslate"><span class="pre">pd.read_csv(path)</span></code>): 17,000 zip-code rows, 9 columns — geography, house age, rooms, population, income, and the target everyone predicts: <strong>median house value</strong>.</p>
+<p>First-look ritual, every time: <strong><code class="docutils literal notranslate"><span class="pre">df.head()</span></code></strong> (first 5 rows), <strong><code class="docutils literal notranslate"><span class="pre">df.tail()</span></code></strong> (last 5), <strong><code class="docutils literal notranslate"><span class="pre">df.shape</span></code></strong> (rows, columns — always in that order). Python counts from 0, so 17,000 rows are indexed 0–16,999. For practice, subset the first ten: <code class="docutils literal notranslate"><span class="pre">df</span> <span class="pre">=</span> <span class="pre">df[0:10]</span></code> (endpoint not included) — overwriting <code class="docutils literal notranslate"><span class="pre">df</span></code> with the smaller frame.</p>
+</section>
+<section id="data-types-summary-statistics-quantiles">
+<h2>1.6 Data types, summary statistics &amp; quantiles<a class="headerlink" href="#data-types-summary-statistics-quantiles" title="Link to this heading">#</a></h2>
+<p><strong><code class="docutils literal notranslate"><span class="pre">df.info()</span></code></strong> is the one-liner that tells you everything: column names and index, <strong>non-null counts</strong> (10 non-null out of 10 rows = no missing data), and each column’s <strong>dtype</strong> (all float here — clean on purpose). <strong><code class="docutils literal notranslate"><span class="pre">df.describe()</span></code></strong> gives the five-number summary plus friends — count, mean, std, min, 25/50/75 percentiles, max — for <strong>numeric columns only</strong> (no mean of the word “hello”). Read percentiles out loud: <em>the 25th percentile means 25% of the data lies at or below that value.</em></p>
+<p>Multiple valid routes to the same statistic — pick one and understand it: <code class="docutils literal notranslate"><span class="pre">np.mean(df[&quot;housing_median_age&quot;])</span></code> (work <strong>inside-out</strong>, like order of operations) or <code class="docutils literal notranslate"><span class="pre">df[&quot;housing_median_age&quot;].mean()</span></code> (attach the function with the dot). Same for <code class="docutils literal notranslate"><span class="pre">np.median</span></code>, <code class="docutils literal notranslate"><span class="pre">.quantile()</span></code> — and quantiles accept a <strong>list</strong>: <code class="docutils literal notranslate"><span class="pre">.quantile([0.1,</span> <span class="pre">0.25,</span> <span class="pre">0.5,</span> <span class="pre">0.75,</span> <span class="pre">0.9])</span></code> returns them all at once, handy in a meeting. A quick <strong><code class="docutils literal notranslate"><span class="pre">boxplot()</span></code></strong> visualizes the IQR; add <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> to suppress the ugly axis text, plus <code class="docutils literal notranslate"><span class="pre">ylabel</span></code>/<code class="docutils literal notranslate"><span class="pre">xlabel</span></code>/<code class="docutils literal notranslate"><span class="pre">title</span></code> for polish.</p>
+</section>
+<section id="slicing-dataframes-position-condition-loc-iloc">
+<h2>1.7 Slicing DataFrames: position, condition, loc &amp; iloc<a class="headerlink" href="#slicing-dataframes-position-condition-loc-iloc" title="Link to this heading">#</a></h2>
+<p>Same slicing ideas as lists, with a twist. By <strong>position</strong>: <code class="docutils literal notranslate"><span class="pre">df[0:3]</span></code> → first three rows, all columns. By <strong>condition</strong>: <code class="docutils literal notranslate"><span class="pre">df[df[&quot;housing_median_age&quot;]</span> <span class="pre">&gt;</span> <span class="pre">22]</span></code>. Specific columns: a <strong>list inside the brackets</strong> — <code class="docutils literal notranslate"><span class="pre">df[[&quot;housing_median_age&quot;,</span> <span class="pre">&quot;total_rooms&quot;]]</span></code> (any order you like). Then the power tools:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">.loc</span></code></strong> = label location — <code class="docutils literal notranslate"><span class="pre">df.loc[:,</span> <span class="pre">&quot;housing_median_age&quot;:&quot;total_bedrooms&quot;]</span></code> slices column <em>names</em>, and (unusually) the <strong>endpoint is included</strong>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">.iloc</span></code></strong> = integer location — <code class="docutils literal notranslate"><span class="pre">df.iloc[:,</span> <span class="pre">2:4]</span></code> (endpoint <em>not</em> included) or <code class="docutils literal notranslate"><span class="pre">df.iloc[:,</span> <span class="pre">[3,</span> <span class="pre">2,</span> <span class="pre">4]]</span></code> to pick and even <strong>reorder</strong> columns.</p></li>
+</ul>
+<p>Compound conditions need <strong>each logical wrapped in round brackets</strong>, joined by <strong><code class="docutils literal notranslate"><span class="pre">&amp;</span></code></strong> (and — restrictive) or <strong><code class="docutils literal notranslate"><span class="pre">|</span></code></strong> (or — flexible): <code class="docutils literal notranslate"><span class="pre">df[(df[&quot;housing_median_age&quot;]</span> <span class="pre">&gt;</span> <span class="pre">20)</span> <span class="pre">&amp;</span> <span class="pre">(df[&quot;population&quot;]</span> <span class="pre">&lt;</span> <span class="pre">1000)]</span></code>. Create a new column by just naming it — <code class="docutils literal notranslate"><span class="pre">df[&quot;flag&quot;]</span> <span class="pre">=</span> <span class="pre">99</span></code> — or as a condition (<code class="docutils literal notranslate"><span class="pre">np.where</span></code>, like Excel’s IF) and later <code class="docutils literal notranslate"><span class="pre">groupby</span></code> on it. Style note: Dr. Dave names throwaway variables <strong><code class="docutils literal notranslate"><span class="pre">tmp</span></code></strong> — if it matters, it gets a real name.</p>
+</section>
+<section id="boston-housing-eda-three-ways-to-read-data">
+<h2>1.8 Boston Housing EDA: three ways to read data<a class="headerlink" href="#boston-housing-eda-three-ways-to-read-data" title="Link to this heading">#</a></h2>
+<p>Now the full EDA on <strong>Boston Housing</strong> — 506 neighborhoods, 14 columns (crime, demographics, pollution, tax rate…), target <strong><code class="docutils literal notranslate"><span class="pre">medv</span></code></strong> (median house price). Three ways to get data into Colab: (1) <strong>mount your Google Drive</strong> (a pathway to all your files — 12 seconds of clicking, needed for sensitive data); (2) <strong><code class="docutils literal notranslate"><span class="pre">!gdown</span> <span class="pre">&lt;file-id&gt;</span></code></strong> from a shareable link — downloads a <em>local copy</em> to the runtime, no mounting (Dr. Dave’s default for class data); (3) <strong>read from a URL</strong> (the raw GitHub content link). Then the ritual: <code class="docutils literal notranslate"><span class="pre">head()</span></code>/<code class="docutils literal notranslate"><span class="pre">tail()</span></code> (note the <code class="docutils literal notranslate"><span class="pre">n=</span></code> keyword), <code class="docutils literal notranslate"><span class="pre">.shape</span></code> (506 × 14), <code class="docutils literal notranslate"><span class="pre">.columns</span></code> (a list you can overwrite), <code class="docutils literal notranslate"><span class="pre">.dtypes</span></code> (mostly floats; <code class="docutils literal notranslate"><span class="pre">chas</span></code>, the Charles-River indicator, is 0/1 int — fine). Missing values: <code class="docutils literal notranslate"><span class="pre">df.isnull()</span></code> returns logicals; <code class="docutils literal notranslate"><span class="pre">.sum()</span></code> counts per column; <code class="docutils literal notranslate"><span class="pre">.sum().sum()</span></code> totals the frame — zero here. Or skip it all: <strong><code class="docutils literal notranslate"><span class="pre">df.info()</span></code></strong> shows everything at once (506 non-null everywhere = clean; a 483 would mean drop-or-impute decisions later).</p>
+</section>
+<section id="statistics-percentiles-flag-variables">
+<h2>1.9 Statistics, percentiles &amp; flag variables<a class="headerlink" href="#statistics-percentiles-flag-variables" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">df.describe()</span></code> again — but now <em>read</em> it: crime’s 25th percentile is 0.08 while its max is 88 (very low-crime neighborhoods <em>and</em> very high); <code class="docutils literal notranslate"><span class="pre">rm</span></code> ≈ 3.56–8.78 average rooms per neighborhood. Extract single values with one-liner “zingers”: <code class="docutils literal notranslate"><span class="pre">np.round(df[&quot;medv&quot;].mean(),</span> <span class="pre">2)</span></code> — inside-out: select column → mean → round (if a one-liner confuses you, break it into three lines until it doesn’t). Mean, median, <strong>mode</strong> (yes, there’s a <code class="docutils literal notranslate"><span class="pre">.mode()</span></code>), and <code class="docutils literal notranslate"><span class="pre">.quantile([...])</span></code> with a <em>fired-off list</em> covering the tails — 0.01, 0.025, 0.05, 0.1 and 0.9, 0.975, 0.99 — because <strong>most data isn’t normally distributed</strong>: medv centers at 21 but skews (only 5% at 43+). Don’t just report mean ± std; give the median and 25/50/75.</p>
+<p><strong>Flag variables</strong> (indicator variables): <code class="docutils literal notranslate"><span class="pre">df[&quot;flag_medv&quot;]</span> <span class="pre">=</span> <span class="pre">np.where(df[&quot;medv&quot;]</span> <span class="pre">&lt;=</span> <span class="pre">df[&quot;medv&quot;].mean(),</span> <span class="pre">0,</span> <span class="pre">1)</span></code> — Excel’s IF in Python. Subset by it (<code class="docutils literal notranslate"><span class="pre">df[df[&quot;flag_medv&quot;]</span> <span class="pre">==</span> <span class="pre">0]</span></code> → 297 rows; remember <code class="docutils literal notranslate"><span class="pre">==</span></code> tests, <code class="docutils literal notranslate"><span class="pre">=</span></code> assigns), combine conditions with <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>/<code class="docutils literal notranslate"><span class="pre">|</span></code> (each in round brackets), and even build a row-count <strong>sanity check</strong> (<code class="docutils literal notranslate"><span class="pre">tmp.shape[0]</span> <span class="pre">==</span> <span class="pre">df.shape[0]</span></code>) that flags when logic breaks. <em>(Modeling caveat: never use a flag derived from the target as a feature — that’s data leakage.)</em></p>
+</section>
+<section id="group-by-pivot-tables-correlation">
+<h2>1.10 Group-by, pivot tables &amp; correlation<a class="headerlink" href="#group-by-pivot-tables-correlation" title="Link to this heading">#</a></h2>
+<p>Excel’s pivot table, minus the risky drag-and-drop. <strong><code class="docutils literal notranslate"><span class="pre">df.groupby(&quot;flag_medv&quot;).describe()</span></code></strong> lays out the five-number summary of every column <em>by group</em>. For tailored queries, <strong><code class="docutils literal notranslate"><span class="pre">pd.pivot_table(df,</span> <span class="pre">values=&quot;crim&quot;,</span> <span class="pre">index=&quot;flag_medv&quot;,</span> <span class="pre">columns=&quot;chas&quot;,</span> <span class="pre">aggfunc=&quot;mean&quot;)</span></code></strong> — copy the pattern straight from the <strong>pandas documentation</strong> (that’s what it’s for) and swap in your columns; result: high-crime far from the Charles River, low-crime beside it. (Tip: since everyone’s data frame is called <code class="docutils literal notranslate"><span class="pre">df</span></code>, documentation examples paste right in — another reason not to name yours <code class="docutils literal notranslate"><span class="pre">my_dataset_1</span></code>.)</p>
+<p><strong>Correlation</strong> could not be easier: <strong><code class="docutils literal notranslate"><span class="pre">df.corr()</span></code></strong> (Pearson default; <strong>Spearman/Kendall</strong> are robust to outliers and curves — <code class="docutils literal notranslate"><span class="pre">method=&quot;spearman&quot;</span></code>). Values run −1…+1 with 1s on the diagonal; the matrix is symmetric. Read the stories: crime ↔ age, crime ↔ pollution; medv correlates strongest with rooms (ignore its correlation with <code class="docutils literal notranslate"><span class="pre">flag_medv</span></code> — that’s leakage). Style it like a pro: <code class="docutils literal notranslate"><span class="pre">df.corr().style.background_gradient(cmap=&quot;coolwarm&quot;)</span></code> — red hot, blue cold, meeting-ready — or a Seaborn heatmap.</p>
+</section>
+<section id="plots-histograms-box-plots-kde-the-scatter-matrix">
+<h2>1.11 Plots: histograms, box plots, KDE &amp; the scatter matrix<a class="headerlink" href="#plots-histograms-box-plots-kde-the-scatter-matrix" title="Link to this heading">#</a></h2>
+<p>Univariate first. <strong><code class="docutils literal notranslate"><span class="pre">df.hist()</span></code></strong> makes a histogram for <em>every</em> column at once — then civilize it: <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> kills the axis junk, <strong><code class="docutils literal notranslate"><span class="pre">plt.tight_layout()</span></code></strong> un-squishes the grid, <code class="docutils literal notranslate"><span class="pre">figsize=(8,5)</span></code> sizes it (width, height). Single column: <code class="docutils literal notranslate"><span class="pre">df[&quot;crim&quot;].hist(bins=20)</span></code> — <strong>you choose the bins</strong>, and the story changes with them; add <code class="docutils literal notranslate"><span class="pre">plt.title</span></code>, <code class="docutils literal notranslate"><span class="pre">plt.ylabel(&quot;Frequency&quot;)</span></code> (a histogram’s y-axis is always frequency), <code class="docutils literal notranslate"><span class="pre">plt.xlabel</span></code>, color. <strong>Box plot</strong> = median + IQR (25/50/75) + whiskers + outliers beyond. <strong>Density (KDE) plot</strong> = a smoothed histogram fitting a probability density — trim impossible regions (crime &lt; 0) with <code class="docutils literal notranslate"><span class="pre">plt.xlim</span></code>.</p>
+<p>Bivariate: the <strong>scatter-plot matrix</strong> (<code class="docutils literal notranslate"><span class="pre">pd.plotting.scatter_matrix(df,</span> <span class="pre">figsize=(10,10))</span></code>) — all 15 columns at once, histograms (or <code class="docutils literal notranslate"><span class="pre">diagonal=&quot;kde&quot;</span></code>) down the diagonal. Dance between the correlation matrix, the summary stats, and this plot to find the graphics worth showing: <code class="docutils literal notranslate"><span class="pre">medv</span></code> vs <code class="docutils literal notranslate"><span class="pre">lstat</span></code> bends like a polynomial; <code class="docutils literal notranslate"><span class="pre">rm</span></code> vs <code class="docutils literal notranslate"><span class="pre">medv</span></code> is the clean linear story. Finish with a single styled <code class="docutils literal notranslate"><span class="pre">df.plot.scatter(x=...,</span> <span class="pre">y=...)</span></code>. Then the confidence test: <strong>read in a different data set and repeat the whole analysis</strong> — if you can do this for Boston Housing, you can do it for anything.</p>
+<div class="seealso dropdown admonition">
+<p class="admonition-title">🔗 Notebooks for this chapter</p>
+<ul class="simple">
+<li><p><strong>Intro to Data Science topics</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%201_%20Python%20Bootcamp%20and%20Data%20Wrangling/0_Intro%20to%20Data%20Science%20Topics.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%201_%20Python%20Bootcamp%20and%20Data%20Wrangling/0_Intro%20to%20Data%20Science%20Topics.ipynb">GitHub</a></p></li>
+<li><p><strong>Practical Python programming basics</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%201_%20Python%20Bootcamp%20and%20Data%20Wrangling/1_Practical_Python%20Programming%20Basics.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%201_%20Python%20Bootcamp%20and%20Data%20Wrangling/1_Practical_Python%20Programming%20Basics.ipynb">GitHub</a></p></li>
+<li><p><strong>Data types, tables, wrangling &amp; statistics</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%201_%20Python%20Bootcamp%20and%20Data%20Wrangling/2_DataTypes_Tables_Wrangling%20and%20Statistics.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%201_%20Python%20Bootcamp%20and%20Data%20Wrangling/2_DataTypes_Tables_Wrangling%20and%20Statistics.ipynb">GitHub</a></p></li>
+<li><p><strong>General EDA template</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%202_%20Basic%20Plots%20and%20Tables/0_General_EDA_Template.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%202_%20Basic%20Plots%20and%20Tables/0_General_EDA_Template.ipynb">GitHub</a></p></li>
+<li><p><strong>Boston Housing EDA</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%202_%20Basic%20Plots%20and%20Tables/1_Boston_General_EDA_Template.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%202_%20Basic%20Plots%20and%20Tables/1_Boston_General_EDA_Template.ipynb">GitHub</a></p></li>
+<li><p><strong>EDA on the 500 Cities data</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%202_%20Basic%20Plots%20and%20Tables/2_EDA_and_500_cities.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%202_%20Basic%20Plots%20and%20Tables/2_EDA_and_500_cities.ipynb">GitHub</a></p></li>
+</ul>
+<p><em>Exercises, assignments &amp; extras:</em></p>
+<ul class="simple">
+<li><p><strong>EDA template — CA Housing (blank)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%202_%20Basic%20Plots%20and%20Tables/1_General_EDA_Template_CAHousing_blank.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%202_%20Basic%20Plots%20and%20Tables/1_General_EDA_Template_CAHousing_blank.ipynb">GitHub</a></p></li>
+<li><p><strong>500 Cities — plots</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%202_%20Basic%20Plots%20and%20Tables/3_EDA_and_500cities_plots.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%202_%20Basic%20Plots%20and%20Tables/3_EDA_and_500cities_plots.ipynb">GitHub</a></p></li>
+<li><p><strong>Optional — Boston EDA with Seaborn</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%203%20%28Optional%29_%20Plotly%20and%20Seaborn/0_Boston_General_EDA_Seaborn.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%203%20%28Optional%29_%20Plotly%20and%20Seaborn/0_Boston_General_EDA_Seaborn.ipynb">GitHub</a></p></li>
+<li><p><strong>Optional — Boston EDA with Plotly</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%203%20%28Optional%29_%20Plotly%20and%20Seaborn/1_Boston_General_EDA_Plotly.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Week%203%20%28Optional%29_%20Plotly%20and%20Seaborn/1_Boston_General_EDA_Plotly.ipynb">GitHub</a></p></li>
+<li><p><strong>Assignment — selecting data</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Assignments/Spring%202022/M1_1_SelectingData_Spring2022.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Assignments/Spring%202022/M1_1_SelectingData_Spring2022.ipynb">GitHub</a></p></li>
+<li><p><strong>Assignment — Python EDA</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Assignments/Spring%202022/M1_2_PythonEDA_Spring2022.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%201_%20Python%20Bootcamp%20and%20EDA/Assignments/Spring%202022/M1_2_PythonEDA_Spring2022.ipynb">GitHub</a></p></li>
+</ul>
+</div>
+</section>
+<section id="lecture-key-points">
+<h2>📌 Lecture key points<a class="headerlink" href="#lecture-key-points" title="Link to this heading">#</a></h2>
+<p><em>Distilled takeaways from the video lectures behind this chapter — click each to expand.</em></p>
+<div class="note dropdown admonition">
+<p class="admonition-title">Welcome from Dave!</p>
+<ul class="simple">
+<li><p>Five modules: Python/EDA → linear models → <strong>trees from scratch</strong> → data-science essentials (sampling, interpretability) → project.</p></li>
+<li><p>The course is refreshed every semester — the field moves fast.</p></li>
+<li><p>Goal: confidence with classification <em>and</em> regression, plus tuning.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Intro to Python language (Pt. 1)</p>
+<ul class="simple">
+<li><p>Learn the <strong>building blocks</strong> first, then experiment wildly; re-type the code cells daily until syntax “comes out of your fingertips.”</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">#</span></code> = comment; <code class="docutils literal notranslate"><span class="pre">print(&quot;string&quot;)</span></code> — strings need <strong>quotation marks</strong> or Python hunts for variables.</p></li>
+<li><p>Numbers: <strong>int</strong> vs <strong>float</strong>; <code class="docutils literal notranslate"><span class="pre">**</span></code> = exponent; <code class="docutils literal notranslate"><span class="pre">=</span></code> assigns, <code class="docutils literal notranslate"><span class="pre">==</span></code> tests.</p></li>
+<li><p>Only a cell’s last expression prints without <code class="docutils literal notranslate"><span class="pre">print()</span></code>; variables persist across cells.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Intro to Python language (Pt. 2)</p>
+<ul class="simple">
+<li><p><strong>Booleans</strong> = True/False; <code class="docutils literal notranslate"><span class="pre">!=</span></code> means not-equal; use logicals as sanity checks.</p></li>
+<li><p><strong>Strings</strong> (“object” in pandas): <code class="docutils literal notranslate"><span class="pre">len()</span></code>, <code class="docutils literal notranslate"><span class="pre">+</span></code> concatenates — but <code class="docutils literal notranslate"><span class="pre">&quot;hello&quot;</span> <span class="pre">+</span> <span class="pre">2</span></code> is a <strong>type mismatch</strong>.</p></li>
+<li><p>Excel-style string methods: upper, center, replace, strip — one line per job.</p></li>
+<li><p>Variable names: no leading digits, dashes, spaces, or reserved words (<code class="docutils literal notranslate"><span class="pre">print</span></code>); short beats long, <code class="docutils literal notranslate"><span class="pre">_</span></code> not <code class="docutils literal notranslate"><span class="pre">.</span></code>.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Intro to Python language (Pt. 3)</p>
+<ul class="simple">
+<li><p><strong>List</strong> <code class="docutils literal notranslate"><span class="pre">[...]</span></code> = positional; <strong>Python counts from 0</strong>; start included, endpoint excluded; negatives chop from the right.</p></li>
+<li><p><strong>Dictionary</strong> <code class="docutils literal notranslate"><span class="pre">{key:</span> <span class="pre">value}</span></code> = sliced by <strong>key</strong>; order doesn’t matter; update by merging pairs.</p></li>
+<li><p>Lists are fragile if jumbled — sorted positions silently break logic.</p></li>
+<li><p>Both containers accept <strong>mixed data types</strong>.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Data Wrangling and Tables (Pt. 1)</p>
+<ul class="simple">
+<li><p>Learn by doing something <strong>useful</strong>: read a spreadsheet, slice it, compute stats.</p></li>
+<li><p>Imports: <code class="docutils literal notranslate"><span class="pre">pandas</span> <span class="pre">as</span> <span class="pre">pd</span></code>, <code class="docutils literal notranslate"><span class="pre">numpy</span> <span class="pre">as</span> <span class="pre">np</span></code>, matplotlib/pylab for plots.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pd.read_csv(path)</span></code> → California Housing (17k rows × 9 cols); target = median house value.</p></li>
+<li><p>Ritual: <strong><code class="docutils literal notranslate"><span class="pre">head()</span></code> / <code class="docutils literal notranslate"><span class="pre">tail()</span></code> / <code class="docutils literal notranslate"><span class="pre">.shape</span></code></strong> (rows, columns); subset with <code class="docutils literal notranslate"><span class="pre">df[0:10]</span></code>.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Data Wrangling and Tables (Pt. 2)</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">df.info()</span></code></strong>: columns, <strong>non-null counts</strong> (missing-data check), dtypes in one shot.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">df.describe()</span></code></strong>: five-number summary + mean/std — numeric columns only.</p></li>
+<li><p>Same stat, many routes: <code class="docutils literal notranslate"><span class="pre">np.mean(df[col])</span></code> or <code class="docutils literal notranslate"><span class="pre">df[col].mean()</span></code> — read code <strong>inside-out</strong>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.quantile([...])</span></code> takes a list; box plots visualize the IQR; <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> for clean output.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Data Wrangling and Tables (Pt. 3)</p>
+<ul class="simple">
+<li><p>Slice by position <code class="docutils literal notranslate"><span class="pre">df[0:3]</span></code>, condition <code class="docutils literal notranslate"><span class="pre">df[df[col]</span> <span class="pre">&gt;</span> <span class="pre">22]</span></code>, or column list <code class="docutils literal notranslate"><span class="pre">df[[c1,</span> <span class="pre">c2]]</span></code>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">.loc</span></code></strong> = names (endpoint <strong>included</strong>); <strong><code class="docutils literal notranslate"><span class="pre">.iloc</span></code></strong> = integer positions (endpoint excluded; lists can reorder).</p></li>
+<li><p>Compound conditions: each logical in <strong>round brackets</strong>, joined by <strong><code class="docutils literal notranslate"><span class="pre">&amp;</span></code></strong> / <strong><code class="docutils literal notranslate"><span class="pre">|</span></code></strong>.</p></li>
+<li><p>New columns: <code class="docutils literal notranslate"><span class="pre">df[&quot;new&quot;]</span> <span class="pre">=</span> <span class="pre">...</span></code>; <code class="docutils literal notranslate"><span class="pre">tmp</span></code> for throwaway variables.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Boston Housing Pt. 1 (reading data &amp; first looks)</p>
+<ul class="simple">
+<li><p>Three ways in: <strong>mount Drive</strong>, <strong><code class="docutils literal notranslate"><span class="pre">!gdown</span></code> a shareable link</strong> (downloads local copy — class default), or read a <strong>URL</strong>.</p></li>
+<li><p>Boston Housing: 506 neighborhoods × 14 columns; target <strong><code class="docutils literal notranslate"><span class="pre">medv</span></code></strong>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">head(n=7)</span></code>, <code class="docutils literal notranslate"><span class="pre">.shape</span></code>, <code class="docutils literal notranslate"><span class="pre">.columns</span></code> (an overwritable list), <code class="docutils literal notranslate"><span class="pre">.dtypes</span></code>.</p></li>
+<li><p>Missing data: <code class="docutils literal notranslate"><span class="pre">df.isnull().sum()</span></code> (per column) or just <strong><code class="docutils literal notranslate"><span class="pre">df.info()</span></code></strong> — 506 non-null everywhere = clean.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Boston Housing Pt. 2 (stats &amp; flag variables)</p>
+<ul class="simple">
+<li><p>Read <code class="docutils literal notranslate"><span class="pre">describe()</span></code> like an analyst: crime 25th pct 0.08 vs max 88 — skew matters; <strong>don’t report only mean ± std</strong>.</p></li>
+<li><p>One-liners: <code class="docutils literal notranslate"><span class="pre">np.round(df[&quot;medv&quot;].mean(),</span> <span class="pre">2)</span></code> — break them apart until they make sense.</p></li>
+<li><p>Fire a list of tail percentiles at <code class="docutils literal notranslate"><span class="pre">.quantile()</span></code> (0.01…0.99) to profile the distribution.</p></li>
+<li><p><strong>Flag variables</strong> via <code class="docutils literal notranslate"><span class="pre">np.where</span></code> (Excel IF); <code class="docutils literal notranslate"><span class="pre">==</span></code> vs <code class="docutils literal notranslate"><span class="pre">=</span></code>; row-count sanity checks; leakage warning.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Boston Housing Pt. 3 (pivot tables &amp; correlation)</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">groupby(...).describe()</span></code></strong> = five-number summary per group; <strong><code class="docutils literal notranslate"><span class="pre">pd.pivot_table</span></code></strong> = Excel pivot with full control.</p></li>
+<li><p>Hack the <strong>pandas documentation</strong> examples — everyone’s frame is <code class="docutils literal notranslate"><span class="pre">df</span></code>, so they paste right in.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">df.corr()</span></code></strong> (Pearson default; <strong>Spearman</strong> robust to outliers/curves); symmetric, 1s on the diagonal.</p></li>
+<li><p>Style it: <code class="docutils literal notranslate"><span class="pre">.style.background_gradient(cmap=&quot;coolwarm&quot;)</span></code> — meeting-ready in one line.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Boston Housing Pt. 4 (plots)</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">df.hist()</span></code></strong> plots every column; civilize with <code class="docutils literal notranslate"><span class="pre">plt.tight_layout()</span></code>, <code class="docutils literal notranslate"><span class="pre">figsize</span></code>, <code class="docutils literal notranslate"><span class="pre">plt.show()</span></code>.</p></li>
+<li><p>Univariate trio: <strong>histogram</strong> (you pick the bins), <strong>box plot</strong> (median + IQR + whiskers), <strong>KDE</strong> (smoothed histogram).</p></li>
+<li><p><strong>Scatter-plot matrix</strong> (<code class="docutils literal notranslate"><span class="pre">scatter_matrix</span></code>, <code class="docutils literal notranslate"><span class="pre">diagonal=&quot;kde&quot;</span></code>) — hunt patterns like the <code class="docutils literal notranslate"><span class="pre">medv</span></code>–<code class="docutils literal notranslate"><span class="pre">lstat</span></code> curve.</p></li>
+<li><p>Confidence test: repeat the whole EDA on a <strong>new data set</strong>.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Business Data Analytics II: ML Fundamentals</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="module-2-dirty-data-regression.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 2 — Dirty Data &amp; Parametric Models</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#welcome-to-the-course">1.1 Welcome to the course</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-building-blocks-comments-numbers-math">1.2 Python building blocks: comments, numbers &amp; math</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#booleans-strings-legal-variable-names">1.3 Booleans, strings &amp; legal variable names</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-structures-lists-dictionaries">1.4 Data structures: lists &amp; dictionaries</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hands-on-reading-a-spreadsheet-first-looks">1.5 Hands-on: reading a spreadsheet &amp; first looks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-types-summary-statistics-quantiles">1.6 Data types, summary statistics &amp; quantiles</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-dataframes-position-condition-loc-iloc">1.7 Slicing DataFrames: position, condition, loc &amp; iloc</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boston-housing-eda-three-ways-to-read-data">1.8 Boston Housing EDA: three ways to read data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#statistics-percentiles-flag-variables">1.9 Statistics, percentiles &amp; flag variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#group-by-pivot-tables-correlation">1.10 Group-by, pivot tables &amp; correlation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plots-histograms-box-plots-kde-the-scatter-matrix">1.11 Plots: histograms, box plots, KDE &amp; the scatter matrix</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr. Dave Wanik · University of Connecticut (OPIM 3511)
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

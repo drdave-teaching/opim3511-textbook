@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chapter 2 — Dirty Data &amp; Parametric Models &#8212; Business Data Analytics II: ML Fundamentals</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'module-2-dirty-data-regression';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Chapter 3 — Feature Engineering &amp; Classification" href="module-3-features-classification.html" />
+    <link rel="prev" title="Chapter 1 — Python Bootcamp &amp; EDA" href="module-1-python-eda.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">📈 <strong>OPIM 3511 · Business Data Analytics II: ML Fundamentals</strong> — draft course companion (work in progress)</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Business Data Analytics II: ML Fundamentals</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="module-1-python-eda.html">Chapter 1 — Python Bootcamp &amp; EDA</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chapter 2 — Dirty Data &amp; Parametric Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-3-features-classification.html">Chapter 3 — Feature Engineering &amp; Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-4-tree-based-methods.html">Chapter 4 — Tree-Based Methods, From Scratch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-5-imbalanced-data.html">Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-6-interpretation-pipelines.html">Chapter 6 — Interpretation, Pipelines &amp; the Art of Modeling</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/module-2-dirty-data-regression.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 2 — Dirty Data & Parametric Models</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview-advanced-eda">2.1 Overview: advanced EDA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#clean-financial-data-apple-19802019">2.2 Clean financial data: Apple, 1980–2019</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-by-date-subplots-moving-averages">2.3 Slicing by date, subplots &amp; moving averages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#long-to-wide-connecticut-home-values">2.4 Long to wide: Connecticut home values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#joining-it-together-and-the-pivot-table-shortcut">2.5 Joining it together (and the pivot-table shortcut)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pv-solar-an-absolute-mess-and-why-that-s-great">2.6 PV solar: an absolute mess (and why that’s great)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-series-feature-engineering-bulk-cleaning">2.7 Time-series feature engineering &amp; bulk cleaning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-general-modeling-framework">2.8 The general modeling framework</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-split-your-data">2.9 How to split your data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-scale-your-data-theory">2.10 How to scale your data — theory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling-the-right-way-and-two-wrong-ways">2.11 Scaling — the right way and two wrong ways</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-a-regression-model">2.12 Fit a regression model!</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-comfortable-with-regression-metrics">2.13 Getting comfortable with regression metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-2-dirty-data-parametric-models">
+<h1>Chapter 2 — Dirty Data &amp; Parametric Models<a class="headerlink" href="#chapter-2-dirty-data-parametric-models" title="Link to this heading">#</a></h1>
+<p>Real data is messy — dollar signs in the numbers, “Pending” mixed into date columns, zip codes missing their leading zeros, state totals hiding among the towns. This chapter is advanced EDA on three flavors of temporal data (clean stock prices, long-format government data, and a gloriously dirty solar-installation file), followed by the pivot of the whole course: the <strong>general modeling framework</strong>. You’ll learn to <strong>split</strong> and <strong>scale</strong> data the right way (and the wrong ways that cost you “all points off”), fit your first <strong>linear regression</strong> with scikit-learn, and evaluate it like a professional — R², MAE, bias, and (R)MSE.</p>
+<section id="overview-advanced-eda">
+<h2>2.1 Overview: advanced EDA<a class="headerlink" href="#overview-advanced-eda" title="Link to this heading">#</a></h2>
+<p>Module 2.1 does four things: <strong>data reshaping</strong> (long↔wide, group-by, pivot tables — Excel’s power moves, done more reliably in Python); <strong>clean time-series</strong> wrangling and feature engineering; and two <strong>dirty data sets</strong> — Connecticut’s rooftop-solar installations and Bradley Airport’s weather observations, both full of missing values and temporal quirks. These aren’t tidy classroom data sets, and that’s the point.</p>
+</section>
+<section id="clean-financial-data-apple-19802019">
+<h2>2.2 Clean financial data: Apple, 1980–2019<a class="headerlink" href="#clean-financial-data-apple-19802019" title="Link to this heading">#</a></h2>
+<p>Stock prices are the friendliest time series: <strong>one row per trading day</strong> (9,847 of them), with the <strong>adjusted close</strong> as the column of interest. Routine first: convert the date column with <strong><code class="docutils literal notranslate"><span class="pre">pd.to_datetime()</span></code></strong> (it goes from <code class="docutils literal notranslate"><span class="pre">object</span></code> to a true datetime — same look, way more functionality), <code class="docutils literal notranslate"><span class="pre">describe()</span></code> the numerics (15¢ to $300 over four decades), and handle the single missing row — with 9,000+ rows and one dirty one, <strong>just drop it</strong>.</p>
+<p>Datetime unlocked, engineer features: <code class="docutils literal notranslate"><span class="pre">.dt.day_name()</span></code>, <code class="docutils literal notranslate"><span class="pre">.dt.month</span></code>, <code class="docutils literal notranslate"><span class="pre">.dt.year</span></code>. Then two workhorses that need <strong>no for loop</strong>: <strong><code class="docutils literal notranslate"><span class="pre">.diff()</span></code></strong> (raw day-over-day change) and <strong><code class="docutils literal notranslate"><span class="pre">.pct_change()</span></code></strong> (percentage change) — instant on 100k rows. Plot the adjusted close (<code class="docutils literal notranslate"><span class="pre">df.plot.line</span></code> or the matplotlib <code class="docutils literal notranslate"><span class="pre">fig,</span> <span class="pre">ax</span> <span class="pre">=</span> <span class="pre">plt.subplots()</span></code> API) and the percent change: volatility hovers around zero while the <em>trend</em> hides in the price plot — “don’t you wish you bought Apple in 1980?” Group by day-of-week for a story: Fridays average <em>negative</em>, Wednesdays lead the winners — maybe buy Tuesday–Thursday.</p>
+</section>
+<section id="slicing-by-date-subplots-moving-averages">
+<h2>2.3 Slicing by date, subplots &amp; moving averages<a class="headerlink" href="#slicing-by-date-subplots-moving-averages" title="Link to this heading">#</a></h2>
+<p>Datetimes support <strong>logical slicing</strong>: <code class="docutils literal notranslate"><span class="pre">df[(df[&quot;date&quot;]</span> <span class="pre">&gt;=</span> <span class="pre">&quot;2019-12-01&quot;)</span> <span class="pre">&amp;</span> <span class="pre">(df[&quot;date&quot;]</span> <span class="pre">&lt;=</span> <span class="pre">&quot;2019-12-31&quot;)]</span></code> — each condition in round brackets. Put November and December side by side with <strong><code class="docutils literal notranslate"><span class="pre">plt.subplots(1,</span> <span class="pre">2)</span></code></strong> (mind a common y-axis so the comparison is honest), auto-format crowded date labels, and use a date formatter to show just the day of month.</p>
+<p>For time-series power tools, <strong>set the date as the index</strong> (<code class="docutils literal notranslate"><span class="pre">df.set_index(&quot;date&quot;,</span> <span class="pre">inplace=True)</span></code> — make sure it’s a datetime first). The <strong><code class="docutils literal notranslate"><span class="pre">np.sign()</span></code></strong> trick turns percent change into −1/+1 days; group by month and <em>sum</em> over 30 years: June is statistically miserable, August strong — end-of-quarter dips, start-of-quarter growth. Then <strong>rolling windows</strong>: <code class="docutils literal notranslate"><span class="pre">.rolling(5).mean()</span></code> vs <code class="docutils literal notranslate"><span class="pre">.rolling(100).mean()</span></code> — the 5-day is jumpy, the 100-day is the systemic trend, and <strong>where they cross</strong> hints at buy/sell moments (the seed of the momentum-trading idea). Because both series share the same datetime index, they overlay perfectly.</p>
+</section>
+<section id="long-to-wide-connecticut-home-values">
+<h2>2.4 Long to wide: Connecticut home values<a class="headerlink" href="#long-to-wide-connecticut-home-values" title="Link to this heading">#</a></h2>
+<p>Two ctdata.org exports: <strong>median home value</strong> (169 towns × 8 year-ranges × 4 variables ≈ 5,440 rows) and <strong>educational attainment</strong> (~97,000 rows with gender/level groupings). The wrangling discipline: <strong>back-calculate your row counts</strong>. 5,440 ÷ 8 years ÷ 4 variables = <strong>170</strong> — but Connecticut has 169 towns. Interrogate <code class="docutils literal notranslate"><span class="pre">unique()</span></code> on the town column and there it is: a <strong>“Connecticut” state-total row</strong> lurking in the data. Filter it out, subset one year-range (2006–2010 → 676 rows ÷ 169 = 4 ✓), then chain the filters: variable == “Median Home Value”, measurement type == “Number” → one clean row per town. Finish with <strong><code class="docutils literal notranslate"><span class="pre">.rename(columns={...},</span> <span class="pre">inplace=True)</span></code></strong> (a dictionary — order doesn’t matter) and <strong><code class="docutils literal notranslate"><span class="pre">.drop([...],</span> <span class="pre">axis=1,</span> <span class="pre">inplace=True)</span></code></strong> to shed the now-redundant columns.</p>
+</section>
+<section id="joining-it-together-and-the-pivot-table-shortcut">
+<h2>2.5 Joining it together (and the pivot-table shortcut)<a class="headerlink" href="#joining-it-together-and-the-pivot-table-shortcut" title="Link to this heading">#</a></h2>
+<p>Repeat the recipe for the <strong>ratio-to-state-median</strong> (Stamford ~3× the state median; the min town is 0.56×) and you have two tidy 169-row frames. Now join them — and here’s the professional scar tissue: <strong>never blindly concatenate</strong>. Programs (and people) silently shuffle rows; paste-jobs then lie. <strong>Join on a primary key</strong> (town) with <code class="docutils literal notranslate"><span class="pre">pd.merge(...,</span> <span class="pre">how=&quot;outer&quot;,</span> <span class="pre">suffixes=(&quot;&quot;,</span> <span class="pre">&quot;_y&quot;))</span></code>, then drop the duplicated <code class="docutils literal notranslate"><span class="pre">_y</span></code> columns with a <strong>regex filter</strong> (careful it doesn’t catch <code class="docutils literal notranslate"><span class="pre">_year</span></code>!). Result: one wide, clean, per-town table you could save to CSV and email.</p>
+<p>The alternative: <strong><code class="docutils literal notranslate"><span class="pre">pd.pivot_table(df_home,</span> <span class="pre">values=&quot;value&quot;,</span> <span class="pre">index=[&quot;town&quot;,&quot;variable&quot;],</span> <span class="pre">columns=&quot;year&quot;,</span> <span class="pre">aggfunc=&quot;mean&quot;)</span></code></strong> gets a comparable summary <em>in one line</em> — town-by-year home values ready for spaghetti plots of temporal variation. Before saving, <strong><code class="docutils literal notranslate"><span class="pre">table.reset_index(inplace=True)</span></code></strong> flattens the grouped index into repeating columns so the CSV comes out clean. Either route works: <em>whatever gets the job done, correctly.</em></p>
+</section>
+<section id="pv-solar-an-absolute-mess-and-why-that-s-great">
+<h2>2.6 PV solar: an absolute mess (and why that’s great)<a class="headerlink" href="#pv-solar-an-absolute-mess-and-why-that-s-great" title="Link to this heading">#</a></h2>
+<p>One row per rooftop solar installation in Connecticut (27,665 of them): costs with <strong>dollar signs and commas</strong> (read in as <code class="docutils literal notranslate"><span class="pre">object</span></code> — useless for math), <strong>zip codes missing leading zeros</strong>, dates plus a “Pending” status jammed into the <em>completed</em> column, and <strong>trailing/leading whitespace in the column names themselves</strong> (strip it first — or better, replace spaces with underscores). The dirty-data drill:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pd.to_datetime(df[&quot;date_of_application&quot;])</span></code> — pandas infers the format; dashes-and-ISO-order (<code class="docutils literal notranslate"><span class="pre">2013-10-17</span></code>) is your sign it worked.</p></li>
+<li><p>The completed column <strong>errors out</strong> — 3,929 rows say “Pending”. Fix: <strong><code class="docutils literal notranslate"><span class="pre">pd.to_datetime(...,</span> <span class="pre">errors=&quot;coerce&quot;)</span></code></strong> turns unparseable values into <code class="docutils literal notranslate"><span class="pre">NaN</span></code>. Then <code class="docutils literal notranslate"><span class="pre">isnull().sum()</span></code> shows exactly 3,929 — the pendings, accounted for.</p></li>
+<li><p>Dropping all incomplete rows is <em>valid but costly</em>: you can’t analyze rows that no longer exist.</p></li>
+</ul>
+</section>
+<section id="time-series-feature-engineering-bulk-cleaning">
+<h2>2.7 Time-series feature engineering &amp; bulk cleaning<a class="headerlink" href="#time-series-feature-engineering-bulk-cleaning" title="Link to this heading">#</a></h2>
+<p>“The future of data science is all text and time series.” From one datetime column, engineer: year, month, day, <strong>day-of-week</strong> (0–6), weekday-vs-weekend, even holiday flags. Instantiate them as new columns (<code class="docutils literal notranslate"><span class="pre">df[&quot;application_year&quot;]</span> <span class="pre">=</span> <span class="pre">df[&quot;date_of_application&quot;].dt.year</span></code>) and <strong>group by</strong> them: installations per year (771 in 2012 → 1,465 in 2013), mean system size (rising over time — with rising variance). Watch for the <strong>misspecified numeric</strong>: the <em>average of a zip code</em> means nothing — some numbers are really labels. Compare <strong><code class="docutils literal notranslate"><span class="pre">.size()</span></code></strong> (all rows) vs <strong><code class="docutils literal notranslate"><span class="pre">.count()</span></code></strong> (non-null only) per group to <em>see</em> data quality — 2017’s completed column is short 1,182 rows (the pendings again); bar-plot missing-by-year for the meeting.</p>
+<p>Bulk coercion: four currency columns cleaned in a loop — <strong><code class="docutils literal notranslate"><span class="pre">.str.replace(&quot;,&quot;,</span> <span class="pre">&quot;&quot;).str.replace(&quot;$&quot;,</span> <span class="pre">&quot;&quot;)</span></code></strong> then <strong><code class="docutils literal notranslate"><span class="pre">pd.to_numeric()</span></code></strong>. Miss a special character and the coercion silently NaNs the column — check your work, fix, re-run. Then the reward: pivot tables by utility (Eversource blue, UI yellow), total installed capacity, contractor league tables.</p>
+</section>
+<section id="the-general-modeling-framework">
+<h2>2.8 The general modeling framework<a class="headerlink" href="#the-general-modeling-framework" title="Link to this heading">#</a></h2>
+<p>The framework that generalizes to <em>any</em> statistical ML or deep-learning model on structured data. Meet <strong>scikit-learn</strong> — the go-to ML library: splitting, scaling, and one-line access to a hundred-plus models. The steps — <em>close your eyes and repeat them</em>:</p>
+<ol class="arabic simple">
+<li><p><strong>Import packages</strong> (pandas, numpy, matplotlib, seaborn + sklearn)</p></li>
+<li><p><strong>Read data</strong></p></li>
+<li><p><strong>Split</strong> into train and a <strong>holdout</strong> (test) partition — models are pattern-finding machines that will happily <em>memorize</em> a data set; the holdout keeps them honest</p></li>
+<li><p><strong>Scale</strong> — learn the scaling <strong>on train, apply to test</strong> (scaling before splitting <strong>leaks</strong> test information)</p></li>
+<li><p><strong>Fit the model</strong> — one or two lines</p></li>
+<li><p><strong>Evaluate</strong> — never a single number: report 3–5 metrics plus a <strong>scatter plot per partition</strong> (regression: points on the 45° line; classification: confusion matrix + classification report with precision/recall, watching for class imbalance)</p></li>
+</ol>
+<p>R² alone can mislead — one terrible prediction can sink it negative (yes, scikit-learn R² can be negative).</p>
+</section>
+<section id="how-to-split-your-data">
+<h2>2.9 How to split your data<a class="headerlink" href="#how-to-split-your-data" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">sklearn.model_selection</span> <span class="pre">import</span> <span class="pre">train_test_split</span></code>. First split <strong>X from y</strong>: <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">df[&quot;median_house_value&quot;]</span></code>; <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">df.drop(&quot;median_house_value&quot;,</span> <span class="pre">axis=1)</span></code> — verify shapes add up (9 cols → 8 + 1). Then the one-liner that assigns all four partitions at once — <strong>order matters</strong>: <code class="docutils literal notranslate"><span class="pre">X_train,</span> <span class="pre">X_test,</span> <span class="pre">y_train,</span> <span class="pre">y_test</span> <span class="pre">=</span> <span class="pre">train_test_split(X,</span> <span class="pre">y,</span> <span class="pre">test_size=0.2,</span> <span class="pre">random_state=0)</span></code>. Conventions with reasons: capital <code class="docutils literal notranslate"><span class="pre">X</span></code>, lowercase <code class="docutils literal notranslate"><span class="pre">y</span></code> (matches all documentation); <strong>test_size ≤ 0.3</strong> (the model needs enough to learn from); <strong><code class="docutils literal notranslate"><span class="pre">shuffle=True</span></code></strong> (default — destroys alphabetical/sequential order the model might “learn”); <strong><code class="docutils literal notranslate"><span class="pre">random_state</span></code></strong> pins the exact rows for reproducibility (Dr. Dave numbers his 0, 1, 2… so a for loop can drive systematic cross-validation; “you kind of look like a noob if you use 42”).</p>
+</section>
+<section id="how-to-scale-your-data-theory">
+<h2>2.10 How to scale your data — theory<a class="headerlink" href="#how-to-scale-your-data-theory" title="Link to this heading">#</a></h2>
+<p>Two scalers rule data science. <strong>StandardScaler</strong>: (x − mean) / std — the result reads as <em>how many standard deviations from the mean</em> you are. Mean values become <strong>0</strong>; ±3 is far out in the tails (recall the normal heuristics: ~68% within 1σ, ~95% within 2σ; Chebyshev covers the rest of the distributions). It’s unbounded — test values beyond train’s range scale gracefully toward ±∞. <strong>MinMaxScaler</strong>: (x − min) / (max − min) — maps train data onto <strong>[0, 1]</strong>; easy to spot the min and max, hard to spot the mean (the opposite of StandardScaler). Why scale at all? Unscaled, the model over-attends to whichever column has the biggest dynamic range; scaling gives <strong>every column a fair try</strong>.</p>
+</section>
+<section id="scaling-the-right-way-and-two-wrong-ways">
+<h2>2.11 Scaling — the right way and two wrong ways<a class="headerlink" href="#scaling-the-right-way-and-two-wrong-ways" title="Link to this heading">#</a></h2>
+<p><strong>Right (Experiment 1):</strong> split first, then <code class="docutils literal notranslate"><span class="pre">scaler</span> <span class="pre">=</span> <span class="pre">MinMaxScaler()</span></code>; <strong><code class="docutils literal notranslate"><span class="pre">X_train</span> <span class="pre">=</span> <span class="pre">scaler.fit_transform(X_train)</span></code></strong> (learns min/max from <em>train only</em>); <strong><code class="docutils literal notranslate"><span class="pre">X_test</span> <span class="pre">=</span> <span class="pre">scaler.transform(X_test)</span></code></strong> (applies train’s coordinate system). Train’s summary stats show exact 0s and 1s; test hovers <em>near</em> 0/1 — because train’s extremes usually aren’t in test. That’s correct behavior. (Note the output becomes a NumPy array — column names gone, math faster.)</p>
+<p><strong>Wrong #1:</strong> <code class="docutils literal notranslate"><span class="pre">fit_transform(X)</span></code> <em>before</em> splitting — you’ve leaked test’s min/max into the training coordinate system; the model “understands” data it should never have seen, and scores flatter than reality. <strong>Wrong #2</strong> (the well-meaning student’s mistake): <code class="docutils literal notranslate"><span class="pre">fit_transform</span></code> on train <em>and</em> <code class="docutils literal notranslate"><span class="pre">fit_transform</span></code> again on test — two different coordinate systems, information jumbled, model garbage. The mantra: <strong>fit_transform on X_train, transform on X_test, never touch y.</strong></p>
+</section>
+<section id="fit-a-regression-model">
+<h2>2.12 Fit a regression model!<a class="headerlink" href="#fit-a-regression-model" title="Link to this heading">#</a></h2>
+<p>The punchline: after all that prep, fitting is <strong>two lines</strong>. <code class="docutils literal notranslate"><span class="pre">lr</span> <span class="pre">=</span> <span class="pre">LinearRegression()</span></code> then <code class="docutils literal notranslate"><span class="pre">lr.fit(X_train,</span> <span class="pre">y_train)</span></code>. Predictions: <code class="docutils literal notranslate"><span class="pre">train_preds</span> <span class="pre">=</span> <span class="pre">lr.predict(X_train)</span></code> (shape must match <code class="docutils literal notranslate"><span class="pre">y_train</span></code> — 404×1 on Boston Housing’s 80% split). Evaluate with readable print statements: <strong>R² 0.75 on train</strong> (≥0.7 is generally respectable, though “good” is domain-specific), similar on test — <em>similar train/test scores mean you’re neither overfitting (memorizing) nor underfitting</em>. <strong>MAE ≈ 3.3</strong> (thousands of 1970s dollars — interpretable units, no direction). <strong>MSE ≈ 20</strong> (units squared; <code class="docutils literal notranslate"><span class="pre">squared=False</span></code> gives RMSE; outlier-sensitive, so two models can rank differently on MAE vs RMSE — judgment call). Then <strong>confirm visually</strong>: scatter of actual vs predicted with a 45° line — the model nails houses under $40k, misses the top end.</p>
+<p>The real assignment: make a copy of the notebook, <strong>delete all the code, and re-type it from a blank page</strong> — headers first, then fill them in. Ten memorized import lines and 15 minutes a day, and in two weeks this is <em>your</em> language: “on the job or in the technical interview, it’s got to come out of <em>your</em> fingers, not mine.”</p>
+</section>
+<section id="getting-comfortable-with-regression-metrics">
+<h2>2.13 Getting comfortable with regression metrics<a class="headerlink" href="#getting-comfortable-with-regression-metrics" title="Link to this heading">#</a></h2>
+<p>Toy example: y runs 10→100; <strong>pred1</strong> systematically underestimates (biased, red dots below the 45° line); <strong>pred2</strong> wiggles around the line (unbiased, blue). Four metrics, four flavors:</p>
+<ul class="simple">
+<li><p><strong>R²</strong> — scikit-learn defines it as 1 − (model errors / mean-only-model errors). The <strong>mean-only model is your baseline</strong>; beat it and R² → 1, do <em>worse</em> than it and R² goes <strong>negative</strong> (a favorite student panic-email — it’s not correlation squared). Outlier-sensitive: one awful prediction can sink it. Blue 0.95 vs red 0.81.</p></li>
+<li><p><strong>MAE</strong> — average miss in the problem’s units, direction removed by the absolute value. Blue 5 vs red 10; smaller is better.</p></li>
+<li><p><strong>Bias</strong> (mean error) — no sklearn function (write your own: mean of pred − actual). Positive/negative errors cancel; ~0 = unbiased. Red: −10, <em>systematic</em> underestimation — now you know the direction. Blue: ~0.</p></li>
+<li><p><strong>MSE / RMSE</strong> — <code class="docutils literal notranslate"><span class="pre">mean_squared_error(...,</span> <span class="pre">squared=True/False)</span></code>; squared units, outlier-penalized. Blue wins again.</p></li>
+</ul>
+<p>All four agree here (blue sweeps); in the real world they won’t, and <em>you</em> choose which metric carries the most weight when you tell your manager which model is best — always <code class="docutils literal notranslate"><span class="pre">(y_true,</span> <span class="pre">y_pred)</span></code> in that order.</p>
+<div class="seealso dropdown admonition">
+<p class="admonition-title">🔗 Notebooks for this chapter</p>
+<ul class="simple">
+<li><p><strong>Long to wide (CT data)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%201_%20Advanced%20EDA/0_EDA_Long%20To%20Wide.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%201_%20Advanced%20EDA/0_EDA_Long%20To%20Wide.ipynb">GitHub</a></p></li>
+<li><p><strong>Dirty data — CT solar PV</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%201_%20Advanced%20EDA/1_Dirty%20Data_Solar.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%201_%20Advanced%20EDA/1_Dirty%20Data_Solar.ipynb">GitHub</a></p></li>
+<li><p><strong>Clean financial time series</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%201_%20Advanced%20EDA/2_EDA_TimeSeries_Financial.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%201_%20Advanced%20EDA/2_EDA_TimeSeries_Financial.ipynb">GitHub</a></p></li>
+<li><p><strong>Missing data — airport weather</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%201_%20Advanced%20EDA/3_Missing%20Data_Weather.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%201_%20Advanced%20EDA/3_Missing%20Data_Weather.ipynb">GitHub</a></p></li>
+<li><p><strong>Splitting &amp; scaling data (right vs wrong)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/0a_Splitting%20and%20Scaling%20Data.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/0a_Splitting%20and%20Scaling%20Data.ipynb">GitHub</a></p></li>
+<li><p><strong>Linear regression — general modeling framework</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/1_Linear_General%20Modeling%20Framework.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/1_Linear_General%20Modeling%20Framework.ipynb">GitHub</a></p></li>
+<li><p><strong>Regression error metrics</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/1a_Regression%20Error%20Metrics.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/1a_Regression%20Error%20Metrics.ipynb">GitHub</a></p></li>
+<li><p><strong>General modeling framework (blank)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/0_General%20Modeling%20Framework_blank.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/0_General%20Modeling%20Framework_blank.ipynb">GitHub</a></p></li>
+</ul>
+<p><em>Exercises, assignments &amp; extras:</em></p>
+<ul class="simple">
+<li><p><strong>Class exercise — dirty data</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Hybrid_%20%281%29%20Dirty%20Data/Exercise_DirtyData_blank.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Hybrid_%20%281%29%20Dirty%20Data/Exercise_DirtyData_blank.ipynb">GitHub</a></p></li>
+<li><p><strong>Class exercise — classification &amp; regression models</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Hybrid_%20%282%29%20Classification%20and%20Regression%20Modeling/Hybrid_Exercise_Models_blank.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Hybrid_%20%282%29%20Classification%20and%20Regression%20Modeling/Hybrid_Exercise_Models_blank.ipynb">GitHub</a></p></li>
+<li><p><strong>Assignment — dirty data</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Assignments/Spring%202022/M2_1_DirtyData_Spring2022.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Assignments/Spring%202022/M2_1_DirtyData_Spring2022.ipynb">GitHub</a></p></li>
+<li><p><strong>Assignment — basic stats models</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Assignments/Spring%202022/M2_2_BasicStatsModels_Spring2022.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Assignments/Spring%202022/M2_2_BasicStatsModels_Spring2022.ipynb">GitHub</a></p></li>
+<li><p><strong>Group project — food &amp; nutrition (blank)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Group%20Project%201_%20EDA%20and%20Linear%20Models/Spring2022_FoodNutrition/Food%20and%20Nutrition_blank.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Group%20Project%201_%20EDA%20and%20Linear%20Models/Spring2022_FoodNutrition/Food%20and%20Nutrition_blank.ipynb">GitHub</a></p></li>
+<li><p><strong>Group project — NFIRS fire data (blank)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Group%20Project%201_%20EDA%20and%20Linear%20Models/Fall2021_NFIRS/Project_NFIRS_data_blank.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Group%20Project%201_%20EDA%20and%20Linear%20Models/Fall2021_NFIRS/Project_NFIRS_data_blank.ipynb">GitHub</a></p></li>
+</ul>
+</div>
+</section>
+<section id="lecture-key-points">
+<h2>📌 Lecture key points<a class="headerlink" href="#lecture-key-points" title="Link to this heading">#</a></h2>
+<p><em>Distilled takeaways from the video lectures behind this chapter — click each to expand.</em></p>
+<div class="note dropdown admonition">
+<p class="admonition-title">Overview of M2.1 materials</p>
+<ul class="simple">
+<li><p>Four goals: <strong>reshaping</strong> (long↔wide, group-by, pivot), clean <strong>time series</strong>, and two <strong>dirty data sets</strong>.</p></li>
+<li><p>Solar PV installations + Bradley Airport weather — temporal, messy, realistic.</p></li>
+<li><p>Not typical structured data sets — each has “a different flavor.”</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Clean Financial Data Pt. 1</p>
+<ul class="simple">
+<li><p>One row per trading day; <strong>adjusted close</strong> is the column of record; convert dates with <strong><code class="docutils literal notranslate"><span class="pre">pd.to_datetime</span></code></strong>.</p></li>
+<li><p>One dirty row in 9,848? <strong>Drop it.</strong></p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">.diff()</span></code></strong> / <strong><code class="docutils literal notranslate"><span class="pre">.pct_change()</span></code></strong> — row-over-row changes with no for loop; <code class="docutils literal notranslate"><span class="pre">.dt.day_name()</span></code> etc. for features.</p></li>
+<li><p>Group by day-of-week: <strong>Fridays lose, Wednesdays win</strong> (on 40 years of Apple).</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Clean Financial Data Pt. 2</p>
+<ul class="simple">
+<li><p>Slice by date with logicals (each condition in round brackets); <strong><code class="docutils literal notranslate"><span class="pre">plt.subplots(1,2)</span></code></strong> for side-by-side; match y-axes.</p></li>
+<li><p><strong>Set the datetime as index</strong> to unlock time-series functionality.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">np.sign</span></code> + groupby(month).sum() → June bad, August good; quarter-end dips.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">.rolling(5)</span></code> vs <code class="docutils literal notranslate"><span class="pre">.rolling(100)</span></code></strong>: jumpy vs systemic; <strong>crossings hint buy/sell</strong>.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Long to Wide Pt. 1</p>
+<ul class="simple">
+<li><p>ctdata.org: home values (5,440 rows) + education (97k rows) in <strong>long format</strong>.</p></li>
+<li><p><strong>Back-calculate row counts</strong>: 5,440÷8÷4 = 170 ≠ 169 towns → a hidden <strong>“Connecticut” state-total row</strong>.</p></li>
+<li><p>Chain subsets (year range → variable → measurement type) into a tidy per-town frame.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">.rename(columns={dict})</span></code></strong> + <strong><code class="docutils literal notranslate"><span class="pre">.drop([...],</span> <span class="pre">axis=1)</span></code></strong>, both <code class="docutils literal notranslate"><span class="pre">inplace=True</span></code>.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Long to Wide Pt. 2</p>
+<ul class="simple">
+<li><p><strong>Never blindly concatenate</strong> — rows get silently shuffled; <strong>join on a primary key</strong> (town).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pd.merge(...,</span> <span class="pre">how=&quot;outer&quot;,</span> <span class="pre">suffixes)</span></code> then drop <code class="docutils literal notranslate"><span class="pre">_y</span></code> duplicates via <strong>regex</strong> (careful of <code class="docutils literal notranslate"><span class="pre">_year</span></code>).</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">pd.pivot_table</span></code></strong> does a comparable summary in one line; <strong><code class="docutils literal notranslate"><span class="pre">reset_index()</span></code></strong> before saving to CSV.</p></li>
+<li><p>Whatever works — logical subsetting or pivot — as long as it’s correct.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">PV Solar Dirty Data Pt. 1</p>
+<ul class="simple">
+<li><p>Real mess: <strong>$ and commas</strong> in numbers (→ <code class="docutils literal notranslate"><span class="pre">object</span></code>), missing leading zeros in zips, whitespace in column names.</p></li>
+<li><p>Strip column whitespace first; convert every date you see to <strong>datetime</strong>.</p></li>
+<li><p>“Pending” inside a date column breaks conversion → <strong><code class="docutils literal notranslate"><span class="pre">errors=&quot;coerce&quot;</span></code></strong> → NaN; <code class="docutils literal notranslate"><span class="pre">isnull().sum()</span></code> = 3,929, accounted for.</p></li>
+<li><p>Dropping dirty rows is valid but destroys what you could have analyzed.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">PV Solar Dirty Data Pt. 2</p>
+<ul class="simple">
+<li><p>Feature-engineer datetimes: year/month/day, <strong>day-of-week</strong>, weekday/weekend, holidays.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">.size()</span></code> vs <code class="docutils literal notranslate"><span class="pre">.count()</span></code></strong> per group exposes missing data by year (2017: 1,182 pendings).</p></li>
+<li><p>Zip codes are <strong>labels, not numbers</strong> — a mean zip code is meaningless.</p></li>
+<li><p>Bulk-clean currency: <code class="docutils literal notranslate"><span class="pre">.str.replace(&quot;,&quot;,&quot;&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">.str.replace(&quot;$&quot;,&quot;&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">pd.to_numeric</span></code> — verify each column.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Overview of modeling framework</p>
+<ul class="simple">
+<li><p><strong>scikit-learn</strong> = the go-to ML library: split, scale, 100+ models, friendly API.</p></li>
+<li><p>Framework: import → read → <strong>split</strong> → <strong>scale (train-then-test)</strong> → fit → <strong>evaluate</strong>.</p></li>
+<li><p>Models can <em>memorize</em>; the <strong>holdout</strong> keeps them honest; scaling before splitting = <strong>leakage</strong>.</p></li>
+<li><p>Never one metric: 3–5 metrics + scatter (regression) or confusion matrix + precision/recall (classification).</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">How to split your data</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">df[target]</span></code>; <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">=</span> <span class="pre">df.drop(target,</span> <span class="pre">axis=1)</span></code> — verify shapes.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">train_test_split(X,</span> <span class="pre">y,</span> <span class="pre">test_size=0.2,</span> <span class="pre">random_state=…)</span></code></strong> assigns all four partitions; order: X_train, X_test, y_train, y_test.</p></li>
+<li><p><strong>test_size ≤ 0.3</strong>; <code class="docutils literal notranslate"><span class="pre">shuffle=True</span></code> destroys structural order; <code class="docutils literal notranslate"><span class="pre">random_state</span></code> pins rows for reproducibility.</p></li>
+<li><p>Number seeds 0,1,2… to drive CV loops (“42 looks like a noob”).</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">How to scale your data — theory</p>
+<ul class="simple">
+<li><p><strong>StandardScaler</strong>: (x−mean)/std — values = σ-distance from mean; mean→0; unbounded.</p></li>
+<li><p><strong>MinMaxScaler</strong>: (x−min)/range — train maps to <strong>[0,1]</strong>; min/max obvious, mean hidden.</p></li>
+<li><p>Unscaled data lets the widest-range column dominate; scaling gives <strong>every column a fair try</strong>.</p></li>
+<li><p>Learn the scaler on <strong>train</strong>, apply to <strong>test</strong>.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">How to scale your data — implementation</p>
+<ul class="simple">
+<li><p><strong>Right:</strong> split → <code class="docutils literal notranslate"><span class="pre">fit_transform(X_train)</span></code> → <code class="docutils literal notranslate"><span class="pre">transform(X_test)</span></code>; train hits exact 0/1, test hovers near.</p></li>
+<li><p><strong>Wrong #1:</strong> scale before splitting — leaks test min/max into train.</p></li>
+<li><p><strong>Wrong #2:</strong> <code class="docutils literal notranslate"><span class="pre">fit_transform</span></code> on <em>both</em> partitions — two coordinate systems, jumbled data.</p></li>
+<li><p>Mantra: <strong>fit_transform train, transform test, never touch y.</strong></p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Fit a regression model!</p>
+<ul class="simple">
+<li><p>Fitting = <strong>two lines</strong>: <code class="docutils literal notranslate"><span class="pre">lr</span> <span class="pre">=</span> <span class="pre">LinearRegression()</span></code>; <code class="docutils literal notranslate"><span class="pre">lr.fit(X_train,</span> <span class="pre">y_train)</span></code>; predict per partition.</p></li>
+<li><p>R² 0.75 train ≈ test → not over/underfitting; <strong>MAE</strong> = average miss in real units; RMSE via <code class="docutils literal notranslate"><span class="pre">squared=False</span></code>.</p></li>
+<li><p><strong>Scatter + 45° line</strong> confirms the story (misses the priciest houses).</p></li>
+<li><p>Drill: delete all code, re-type from blank — 15 min/day until it’s yours.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Getting comfortable with regression metrics</p>
+<ul class="simple">
+<li><p><strong>R²</strong> = 1 − model errors / <strong>mean-only baseline</strong> errors — can go <strong>negative</strong>; outlier-sensitive.</p></li>
+<li><p><strong>MAE</strong> = average miss, direction-free; <strong>bias</strong> = mean error (write it yourself), sign = over/under.</p></li>
+<li><p><strong>MSE/RMSE</strong> (<code class="docutils literal notranslate"><span class="pre">squared=</span></code> flag) penalize outliers; metrics can <em>disagree</em> between models.</p></li>
+<li><p>Always <code class="docutils literal notranslate"><span class="pre">(y_true,</span> <span class="pre">y_pred)</span></code>; pick the metric that matches the business problem.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="module-1-python-eda.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 1 — Python Bootcamp &amp; EDA</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="module-3-features-classification.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 3 — Feature Engineering &amp; Classification</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#overview-advanced-eda">2.1 Overview: advanced EDA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#clean-financial-data-apple-19802019">2.2 Clean financial data: Apple, 1980–2019</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#slicing-by-date-subplots-moving-averages">2.3 Slicing by date, subplots &amp; moving averages</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#long-to-wide-connecticut-home-values">2.4 Long to wide: Connecticut home values</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#joining-it-together-and-the-pivot-table-shortcut">2.5 Joining it together (and the pivot-table shortcut)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pv-solar-an-absolute-mess-and-why-that-s-great">2.6 PV solar: an absolute mess (and why that’s great)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#time-series-feature-engineering-bulk-cleaning">2.7 Time-series feature engineering &amp; bulk cleaning</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-general-modeling-framework">2.8 The general modeling framework</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-split-your-data">2.9 How to split your data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-to-scale-your-data-theory">2.10 How to scale your data — theory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scaling-the-right-way-and-two-wrong-ways">2.11 Scaling — the right way and two wrong ways</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fit-a-regression-model">2.12 Fit a regression model!</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#getting-comfortable-with-regression-metrics">2.13 Getting comfortable with regression metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr. Dave Wanik · University of Connecticut (OPIM 3511)
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

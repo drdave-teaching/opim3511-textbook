@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE &#8212; Business Data Analytics II: ML Fundamentals</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'module-5-imbalanced-data';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Chapter 6 — Interpretation, Pipelines &amp; the Art of Modeling" href="module-6-interpretation-pipelines.html" />
+    <link rel="prev" title="Chapter 4 — Tree-Based Methods, From Scratch" href="module-4-tree-based-methods.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">📈 <strong>OPIM 3511 · Business Data Analytics II: ML Fundamentals</strong> — draft course companion (work in progress)</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Business Data Analytics II: ML Fundamentals</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="module-1-python-eda.html">Chapter 1 — Python Bootcamp &amp; EDA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-2-dirty-data-regression.html">Chapter 2 — Dirty Data &amp; Parametric Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-3-features-classification.html">Chapter 3 — Feature Engineering &amp; Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-4-tree-based-methods.html">Chapter 4 — Tree-Based Methods, From Scratch</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-6-interpretation-pipelines.html">Chapter 6 — Interpretation, Pipelines &amp; the Art of Modeling</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/module-5-imbalanced-data.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 5 — Imbalanced Data: Sampling & SMOTE</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-undersampling">5.1 Introduction to undersampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#undersampling-with-imblearn-and-the-holdout-discipline">5.2 Undersampling with imblearn (and the holdout discipline)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#oversampling-the-minority-class">5.3 Oversampling the minority class</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smote-theory-synthetic-rows-in-the-gaps">5.4 SMOTE theory: synthetic rows in the gaps</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smote-in-practice-does-it-help">5.5 SMOTE in practice: does it help?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smote-nc-for-mixed-data-and-the-api-tour">5.6 SMOTE-NC for mixed data (and the API tour)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-5-imbalanced-data-sampling-smote">
+<h1>Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE<a class="headerlink" href="#chapter-5-imbalanced-data-sampling-smote" title="Link to this heading">#</a></h1>
+<p>The panic email arrives every hackathon season: <em>“My model just predicts ones — what do I do?!”</em> Machine-learning models are pattern machines, and rare patterns get ignored: with 90% zeros, a do-nothing model is 90% “accurate.” This chapter is the toolkit for <strong>class imbalance</strong>: <strong>undersampling</strong> the majority, <strong>oversampling</strong> the minority, and <strong>SMOTE</strong> — synthesizing new minority-class rows in the gaps of X space. Plus the professional discipline around all of them: hold out untouched data with the <em>original</em> distribution, or you’ll over-promise a model that collapses in production.</p>
+<section id="introduction-to-undersampling">
+<h2>5.1 Introduction to undersampling<a class="headerlink" href="#introduction-to-undersampling" title="Link to this heading">#</a></h2>
+<p>Vocabulary first: think <strong>minority class</strong> and <strong>majority class</strong>, not “the ones” and “the zeros” — either label can be rare. <strong>Random undersampling</strong> keeps <em>all</em> of the minority rows and randomly samples (without replacement) an equal number from the majority — 1,000 and 1,000 from a 1,000/9,000 split. The prize is a <strong>balanced sample</strong>, where plain <strong>accuracy is finally a fair metric</strong> (precision/recall/F1 already account for imbalance; accuracy never does). And a business reality check: nobody expects 95% accuracy — <em>“80-20 runs the world”</em> — a 70%-accurate model with a compelling story beats random guessing and wins.</p>
+<p>Hands-on with a loan-approval data set (614 rows, mixed categorical/numeric, mildly dirty — drop the 20 incomplete rows and the useless <code class="docutils literal notranslate"><span class="pre">Loan_ID</span></code>): <code class="docutils literal notranslate"><span class="pre">value_counts()</span></code> (or <code class="docutils literal notranslate"><span class="pre">collections.Counter</span></code>) shows 332 Y / 148 N. By hand: <code class="docutils literal notranslate"><span class="pre">ndf</span></code> = all 148 N rows; sample <strong><code class="docutils literal notranslate"><span class="pre">ndf.shape[0]</span></code></strong> rows (never hard-code the 148 — shapes change) from the Y rows without replacement; append with <code class="docutils literal notranslate"><span class="pre">axis=0</span></code> → a balanced 296-row frame. Consider parking the unused majority rows as a reality-check test set.</p>
+</section>
+<section id="undersampling-with-imblearn-and-the-holdout-discipline">
+<h2>5.2 Undersampling with imblearn (and the holdout discipline)<a class="headerlink" href="#undersampling-with-imblearn-and-the-holdout-discipline" title="Link to this heading">#</a></h2>
+<p>The trade-off: undersampling <strong>throws information away</strong> — 8,000 discarded majority rows are patterns your model never sees. So don’t do it once: repeat with different random draws and watch whether the chosen variables and performance stay stable. The library: <strong>imbalanced-learn</strong> (<code class="docutils literal notranslate"><span class="pre">imblearn</span></code>) — <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">imblearn.under_sampling</span> <span class="pre">import</span> <span class="pre">RandomUnderSampler</span></code>; <code class="docutils literal notranslate"><span class="pre">undersample.fit_resample(X,</span> <span class="pre">y)</span></code> (note <strong>fit_resample</strong>, not fit_transform; the index gets rewritten, so do index-based work first). Sampling strategies beyond “majority” let you target 60/40 or other mixes.</p>
+<p>The checklist that protects your credibility: (1) dummy/label-encode categoricals first; (2) <strong>set aside a chunk with the original class distribution before any sampling</strong>; (3) sample, split, fit, evaluate on test <em>and</em> on that untouched holdout. If the balanced sample says 75% but the real-distribution holdout says 62%, <strong>report the uncertainty</strong> — never over-promise.</p>
+</section>
+<section id="oversampling-the-minority-class">
+<h2>5.3 Oversampling the minority class<a class="headerlink" href="#oversampling-the-minority-class" title="Link to this heading">#</a></h2>
+<p>The mirror image: <strong>replicate</strong> minority rows (sampling <strong>with replacement</strong> — without it you can’t draw 332 from 148) until classes match. No information discarded, no noise introduced — just duplicate copies bolstering the signal. Costs: the data set <strong>grows</strong> (1M rows → 2M — dimensionality can bite), and if the minority class is tiny, photocopying the same few rows won’t create a meaningful model — go find more minority data. By hand it’s the same <code class="docutils literal notranslate"><span class="pre">.sample(ydf.shape[0],</span> <span class="pre">replace=True)</span></code> trick; with imblearn it’s <code class="docutils literal notranslate"><span class="pre">RandomOverSampler(sampling_strategy=&quot;minority&quot;)</span></code> → <code class="docutils literal notranslate"><span class="pre">fit_resample(X,</span> <span class="pre">y)</span></code>.</p>
+<p>The workflow to internalize (it applies to <em>all</em> sampling): clean → <strong>hold out 10–15% untouched</strong> → sample the rest → split → fit → evaluate on test <em>and</em> holdout → and <strong>repeat 10–30 times</strong> to show the distribution of results (is it 75% every time, or 50 sometimes and 90 others?). Report min/max and quantiles so stakeholders trust the number.</p>
+</section>
+<section id="smote-theory-synthetic-rows-in-the-gaps">
+<h2>5.4 SMOTE theory: synthetic rows in the gaps<a class="headerlink" href="#smote-theory-synthetic-rows-in-the-gaps" title="Link to this heading">#</a></h2>
+<p><strong>SMOTE</strong> — Synthetic Minority Oversampling Technique — doesn’t photocopy; it <strong>invents plausible rows in the gaps of X space</strong>. The picture: a sparse minority point-cloud where you’re <em>pretty sure</em> more observations should exist — SMOTE fills it in. The algorithm (from the original paper’s pseudocode): pick a minority row (<strong>home</strong>); find its <strong>k nearest neighbors</strong> (k=5; distance math means <strong>scale your features</strong> and use <strong>numeric features only</strong>); randomly pick one (<strong>neighbor</strong>); compute the row difference (<strong>diff</strong>); draw a random <strong>gap</strong> ∈ (0,1); the synthetic row = <strong>home + gap·diff</strong> — a new point 60% of the way (say) along the line between two real points, labeled by the neighborhood’s majority vote. Repeat until balanced. Worked by hand on three housing features: neighbors 186/188/185/183/269 of row 0 all <em>look like</em> row 0 — the synthetic row is a believable minority observation that simply hadn’t been collected.</p>
+<p>The signature artifact: SMOTE <strong>draws along lines between points</strong> — it can interpolate the segments but can never fill the interior of the diamond. You’ll recognize SMOTE’d data by those linear streaks (and by absurdly many significant figures in the synthetic rows).</p>
+</section>
+<section id="smote-in-practice-does-it-help">
+<h2>5.5 SMOTE in practice: does it help?<a class="headerlink" href="#smote-in-practice-does-it-help" title="Link to this heading">#</a></h2>
+<p>The honest experiment. Housing data recoded to classes (314/175), reduced to two features so we can <em>see</em> the synthesis; <strong>split first, SMOTE only the training partition</strong> — in production there’s no SMOTE’d data, so test (and the untouched holdout) must reflect reality. <code class="docutils literal notranslate"><span class="pre">SMOTE().fit_resample(X_train,</span> <span class="pre">y_train)</span></code> balances 255/255; the scatter shows the telltale linear fill-ins. Then a constrained decision tree, before and after: train metrics tick up (96 → 97), <strong>test is a mixed bag</strong> — some cells better, some worse. Sometimes SMOTE helps, sometimes it doesn’t; then you tune — bump <code class="docutils literal notranslate"><span class="pre">k_neighbors</span></code> from 5 to 9 and the test F1s improve (85/81/85). “That’s the art of modeling”: a grid search, time, and patience. And don’t put all your eggs in one F1 basket — the business problem decides.</p>
+</section>
+<section id="smote-nc-for-mixed-data-and-the-api-tour">
+<h2>5.6 SMOTE-NC for mixed data (and the API tour)<a class="headerlink" href="#smote-nc-for-mixed-data-and-the-api-tour" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">imblearn.over_sampling</span> <span class="pre">import</span> <span class="pre">SMOTE</span></code> — set a <code class="docutils literal notranslate"><span class="pre">random_state</span></code> for reproducible synthetic rows; <code class="docutils literal notranslate"><span class="pre">sampling_strategy=&quot;auto&quot;</span></code> (= “not majority” — you bolster where data is <em>rare</em>, never where it’s plentiful); <strong>odd k</strong> (even k forces tie-breaking coin flips). The <code class="docutils literal notranslate"><span class="pre">make_classification</span></code> demo (10,000 rows, 99:1) shows the before/after beautifully — including the can’t-fill-the-diamond artifact. For data with <strong>categorical + continuous features</strong>, plain SMOTE’s distance math breaks — use <strong>SMOTENC</strong>, which needs the <em>integer positions</em> of the categorical columns: build the list programmatically with <code class="docutils literal notranslate"><span class="pre">df.select_dtypes(...)</span></code> → <code class="docutils literal notranslate"><span class="pre">df.columns.get_indexer(cols)</span></code> (rather than eyeballing which columns are categorical — “3+” dependents <em>is</em> categorical, trust the dtypes). imblearn has ~100 SMOTE variants (SVM-SMOTE and friends) — browse the docs and experiment.</p>
+<div class="seealso dropdown admonition">
+<p class="admonition-title">🔗 Notebooks for this chapter</p>
+<ul class="simple">
+<li><p><strong>Undersampling</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/0a_Undersampling.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/0a_Undersampling.ipynb">GitHub</a></p></li>
+<li><p><strong>Oversampling</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/0b_Oversampling.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/0b_Oversampling.ipynb">GitHub</a></p></li>
+<li><p><strong>SMOTE (numeric features only)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/0c_SMOTE%20%28numeric%20features%20only%29.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/0c_SMOTE%20%28numeric%20features%20only%29.ipynb">GitHub</a></p></li>
+<li><p><strong>SMOTENC (numeric + categorical)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/0d_SMOTE%20%28numeric%20and%20categorical%20features%29.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/0d_SMOTE%20%28numeric%20and%20categorical%20features%29.ipynb">GitHub</a></p></li>
+<li><p><strong>SMOTE with ML implementation</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/0e_SMOTE%20with%20ML%20implementation.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/0e_SMOTE%20with%20ML%20implementation.ipynb">GitHub</a></p></li>
+</ul>
+<p><em>Exercises, assignments &amp; extras:</em></p>
+<ul class="simple">
+<li><p><strong>Optional — SMOGN for regression</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/2_SMOGN_optional.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Week%201_%20CV%2C%20Balanced%20Sampling%20and%20Tuning/2_SMOGN_optional.ipynb">GitHub</a></p></li>
+<li><p><strong>Class exercise — imbalanced data (blank)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Hybrid_%20Imbalanced%20Data/Hybrid_ImbalancedData_blank.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Hybrid_%20Imbalanced%20Data/Hybrid_ImbalancedData_blank.ipynb">GitHub</a></p></li>
+<li><p><strong>Class exercise — TSFresh time-series features</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Hybrid_%20Imbalanced%20Data/Hybrid_TSFresh.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%204_%20ML%20Essentials/Hybrid_%20Imbalanced%20Data/Hybrid_TSFresh.ipynb">GitHub</a></p></li>
+</ul>
+</div>
+</section>
+<section id="lecture-key-points">
+<h2>📌 Lecture key points<a class="headerlink" href="#lecture-key-points" title="Link to this heading">#</a></h2>
+<p><em>Distilled takeaways from the video lectures behind this chapter — click each to expand.</em></p>
+<div class="note dropdown admonition">
+<p class="admonition-title">Introduction to undersampling</p>
+<ul class="simple">
+<li><p>Think <strong>minority/majority class</strong> — either label can be the rare one.</p></li>
+<li><p>Random undersampling: keep all minority rows, sample the majority <strong>without replacement</strong> to match — a <strong>balanced sample</strong> makes accuracy a fair metric.</p></li>
+<li><p>“80-20 runs the world”: a 70%-accurate model with a story beats chasing 95%.</p></li>
+<li><p>By hand: subset classes, <code class="docutils literal notranslate"><span class="pre">.sample(ndf.shape[0])</span></code> (never hard-code counts), append with <code class="docutils literal notranslate"><span class="pre">axis=0</span></code>.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Implementation of undersampling with imblearn</p>
+<ul class="simple">
+<li><p>Cost of undersampling: <strong>thrown-away information</strong> — repeat with different draws to check stability.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RandomUnderSampler(...)</span></code> → <strong><code class="docutils literal notranslate"><span class="pre">fit_resample(X,</span> <span class="pre">y)</span></code></strong> (index gets rewritten).</p></li>
+<li><p><strong>Hold out an untouched chunk with the original distribution</strong> before any sampling.</p></li>
+<li><p>Balanced-sample 75% vs holdout 62%? <strong>Report the uncertainty</strong> — never over-promise.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Oversampling the minority class</p>
+<ul class="simple">
+<li><p>Replicate minority rows <strong>with replacement</strong> until balanced — no data lost, none invented.</p></li>
+<li><p>Costs: data set size doubles-ish; photocopying a tiny minority class doesn’t add signal.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RandomOverSampler(sampling_strategy=&quot;minority&quot;)</span></code> → <code class="docutils literal notranslate"><span class="pre">fit_resample</span></code>.</p></li>
+<li><p>Workflow: clean → holdout → sample → split → fit → evaluate on test <strong>and</strong> holdout → <strong>repeat 10–30×</strong>, report the distribution.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Introduction to SMOTE theory</p>
+<ul class="simple">
+<li><p>SMOTE <strong>synthesizes</strong> minority rows: home + gap·(neighbor − home), label by k-NN majority vote.</p></li>
+<li><p>Distance-based ⇒ <strong>scale features</strong>, <strong>numeric only</strong>, odd k.</p></li>
+<li><p>Fills the gaps where minority data <em>should</em> exist — bolstering signal without copying.</p></li>
+<li><p>Artifact: synthetic points lie <strong>on lines between real points</strong> (can’t fill the diamond).</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Implementation of SMOTE on an imbalanced dataset</p>
+<ul class="simple">
+<li><p><strong>Split first; SMOTE only X_train/y_train</strong> — production data isn’t SMOTE’d.</p></li>
+<li><p>Train metrics improved; <strong>test was a mixed bag</strong> — sometimes SMOTE helps, sometimes not.</p></li>
+<li><p>Tune it: <code class="docutils literal notranslate"><span class="pre">k_neighbors</span></code> 5 → 9 lifted the test F1s — “the art of modeling.”</p></li>
+<li><p>Visualize before/after (2 features or first 2 PCA components) for the business meeting.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Implementation of SMOTE and SMOTENC</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">SMOTE(random_state=…,</span> <span class="pre">sampling_strategy=&quot;auto&quot;)</span></code> — bolster the rare, never the plentiful.</p></li>
+<li><p><strong>SMOTENC</strong> handles categorical + continuous — pass the categorical <strong>column indices</strong> (build via <code class="docutils literal notranslate"><span class="pre">select_dtypes</span></code> + <code class="docutils literal notranslate"><span class="pre">get_indexer</span></code>).</p></li>
+<li><p>Spot synthetic rows by their excessive significant figures.</p></li>
+<li><p>imblearn ships ~100 SMOTE variants — browse and experiment.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="module-4-tree-based-methods.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 4 — Tree-Based Methods, From Scratch</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="module-6-interpretation-pipelines.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 6 — Interpretation, Pipelines &amp; the Art of Modeling</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#introduction-to-undersampling">5.1 Introduction to undersampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#undersampling-with-imblearn-and-the-holdout-discipline">5.2 Undersampling with imblearn (and the holdout discipline)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#oversampling-the-minority-class">5.3 Oversampling the minority class</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smote-theory-synthetic-rows-in-the-gaps">5.4 SMOTE theory: synthetic rows in the gaps</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smote-in-practice-does-it-help">5.5 SMOTE in practice: does it help?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#smote-nc-for-mixed-data-and-the-api-tour">5.6 SMOTE-NC for mixed data (and the API tour)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr. Dave Wanik · University of Connecticut (OPIM 3511)
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

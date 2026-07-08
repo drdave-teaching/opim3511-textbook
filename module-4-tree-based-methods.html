@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chapter 4 — Tree-Based Methods, From Scratch &#8212; Business Data Analytics II: ML Fundamentals</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'module-4-tree-based-methods';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE" href="module-5-imbalanced-data.html" />
+    <link rel="prev" title="Chapter 3 — Feature Engineering &amp; Classification" href="module-3-features-classification.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">📈 <strong>OPIM 3511 · Business Data Analytics II: ML Fundamentals</strong> — draft course companion (work in progress)</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Business Data Analytics II: ML Fundamentals</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="module-1-python-eda.html">Chapter 1 — Python Bootcamp &amp; EDA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-2-dirty-data-regression.html">Chapter 2 — Dirty Data &amp; Parametric Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-3-features-classification.html">Chapter 3 — Feature Engineering &amp; Classification</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chapter 4 — Tree-Based Methods, From Scratch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-5-imbalanced-data.html">Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-6-interpretation-pipelines.html">Chapter 6 — Interpretation, Pipelines &amp; the Art of Modeling</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/module-4-tree-based-methods.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 4 — Tree-Based Methods, From Scratch</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decision-tree-regressor-the-idea">4.1 Decision tree regressor: the idea</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-first-split-purity-randomness-information-gain">4.2 The first split: purity, randomness &amp; information gain</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-second-split-ties-why-max-depth-matters">4.3 The second split, ties &amp; why max_depth matters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-implementation-decisiontreeregressor">4.4 Practical implementation: DecisionTreeRegressor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#random-forest-from-scratch-a-for-loop">4.5 Random forest from scratch — a for loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#putting-it-all-together-lr-vs-dtr-vs-rfr">4.6 Putting it all together: LR vs DTR vs RFR</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classification-trees-entropy-gini-gumballs">4.7 Classification trees: entropy, Gini &amp; gumballs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-first-split-in-a-decision-tree-classifier">4.8 The first split in a decision tree classifier</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-second-split-in-the-classifier">4.9 The second split in the classifier</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dtc-rfc-implementation-the-classification-shootout">4.10 DTC &amp; RFC implementation — the classification shootout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-boosting-weak-learners-on-residuals">4.11 Gradient boosting: weak learners on residuals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boosting-as-curve-fitting">4.12 Boosting as curve fitting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boosting-on-a-structured-data-set-the-statquest-homage">4.13 Boosting on a structured data set (the StatQuest homage)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-4-tree-based-methods-from-scratch">
+<h1>Chapter 4 — Tree-Based Methods, From Scratch<a class="headerlink" href="#chapter-4-tree-based-methods-from-scratch" title="Link to this heading">#</a></h1>
+<p>The signature module of the course. Everyone can <em>apply</em> a decision tree; almost nobody can explain <strong>how it decides where to split</strong>. So we build it all from first principles: the <strong>decision tree regressor</strong> split by hand (global standard deviation → information gain), the <strong>random forest</strong> assembled with a humble for loop, the <strong>classifier</strong> versions with <strong>entropy and Gini</strong>, and finally <strong>gradient boosting</strong> — weak learners fit on the residuals of the model before them, added together until the curve threads the needle. Once the math is in your bones, the scikit-learn implementations are a few lines each — and hyperparameters stop being magic words.</p>
+<section id="decision-tree-regressor-the-idea">
+<h2>4.1 Decision tree regressor: the idea<a class="headerlink" href="#decision-tree-regressor-the-idea" title="Link to this heading">#</a></h2>
+<p>A decision tree is, at its core, <strong>a collection of if-then statements</strong>: start at the <strong>root node</strong>, follow branches down (if windy, if sunny, if warm…), land in a <strong>terminal leaf</strong> holding your prediction — how many people play golf today. You could write one from business intuition; the algorithm finds the same patterns from data. <strong>Pros</strong>: fast, and completely <strong>white-box</strong> — show your boss the tree and you’ve explained the model. <strong>Cons</strong>: it’s <strong>greedy</strong> — a single pass through the data, so it can get stuck in local minima and miss complex nonlinear patterns; deep splits near the bottom often fit artifacts (hence <strong>pruning</strong> and hyperparameters like max depth). The toy data: 14 days of weather (outlook, temperature, humidity, wind — all binary categoricals, which keeps the math friendly) and a numeric target: golfers per day.</p>
+</section>
+<section id="the-first-split-purity-randomness-information-gain">
+<h2>4.2 The first split: purity, randomness &amp; information gain<a class="headerlink" href="#the-first-split-purity-randomness-information-gain" title="Link to this heading">#</a></h2>
+<p>Two sides of one coin: <strong>minimizing randomness = maximizing purity</strong>. Five records averaging 45 golfers with std 1 are <em>pure</em>; the same mean with std 50 is chaos. The tree’s job is to partition raw, random data into clean groups top-to-bottom. Baseline: the <strong>global standard deviation</strong> of the target over all rows (Φ = 9.32). For each candidate split, compute the std of the target <em>within each child</em>, take the <strong>sample-size-weighted average</strong>, and subtract from Φ: that’s the <strong>information gain</strong>. Outlook: sunny (n=5, std 7.78) and rainy (n=9, std 9.13) → weighted 8.65 → <strong>gain 0.67</strong>. Temperature manages only 0.47. Outlook wins the first split — and scikit-learn agrees: fit <code class="docutils literal notranslate"><span class="pre">DecisionTreeRegressor(max_depth=1)</span></code> and the plot shows outlook, with <code class="docutils literal notranslate"><span class="pre">squared_error</span> <span class="pre">=</span> <span class="pre">83</span></code> in a node (√83 = 9.13 — <em>the same number you hand-computed</em>).</p>
+</section>
+<section id="the-second-split-ties-why-max-depth-matters">
+<h2>4.3 The second split, ties &amp; why max_depth matters<a class="headerlink" href="#the-second-split-ties-why-max-depth-matters" title="Link to this heading">#</a></h2>
+<p>After split one, <strong>each child becomes a parent</strong> with its own “global” std (left/rainy: 9.13; right/sunny: 7.78) — repeat the candidate-split math <em>within</em> each subset (<code class="docutils literal notranslate"><span class="pre">sl</span></code>, <code class="docutils literal notranslate"><span class="pre">sr</span></code> — subset left/right). On the rainy side: humidity gains 0.08, temperature 0.97, <strong>wind 2.58</strong> — wind wins. On the sunny side, two candidates <strong>tie</strong> (4.2499… vs 4.2499…): with a tie the tree <strong>chooses at random</strong>, so re-running can yield a different (equally valid) tree. Note some splits <em>increase</em> std (high humidity: 10.59 &gt; 9.32) — more random than the parent, never chosen. And if you set no limits at all, the tree expands until leaves hold one or two rows — squared error hits zero because <strong>a sample of one has no variance</strong> — the definition of overfitting. That’s what <code class="docutils literal notranslate"><span class="pre">max_depth</span></code> and friends are for.</p>
+</section>
+<section id="practical-implementation-decisiontreeregressor">
+<h2>4.4 Practical implementation: DecisionTreeRegressor<a class="headerlink" href="#practical-implementation-decisiontreeregressor" title="Link to this heading">#</a></h2>
+<p>Same recipe as ever (California Housing now — Boston Housing is on its way out over AI-bias concerns baked into its variables): X/y, split, min-max scale, then <code class="docutils literal notranslate"><span class="pre">DecisionTreeRegressor(min_samples_split=15)</span></code>. <strong>Read the documentation</strong> — for interviews you should know: <code class="docutils literal notranslate"><span class="pre">criterion</span></code> (squared vs absolute error), <code class="docutils literal notranslate"><span class="pre">splitter</span></code>, <strong><code class="docutils literal notranslate"><span class="pre">max_depth</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">min_samples_split</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">min_samples_leaf</span></code></strong>, <strong><code class="docutils literal notranslate"><span class="pre">max_features</span></code></strong> (all, sqrt, log2), <code class="docutils literal notranslate"><span class="pre">random_state</span></code>, <code class="docutils literal notranslate"><span class="pre">max_leaf_nodes</span></code>. Drop the min-samples constraint and the tree explodes (17,000 rows → a tree too big to even render); with it, you get a plottable tree (Dr. Dave printed his first one on a CAD plotter for his cubicle wall). Results vs linear regression: R² from the 60s to the 70s–90s, <strong>MAE roughly halved</strong> — the tree finds nonlinearity the linear model structurally can’t (it also never predicts a <em>negative house price</em>, which the LR happily does). Train fits tighter than test — expected; equal-or-worse on test is the honest pattern.</p>
+</section>
+<section id="random-forest-from-scratch-a-for-loop">
+<h2>4.5 Random forest from scratch — a for loop<a class="headerlink" href="#random-forest-from-scratch-a-for-loop" title="Link to this heading">#</a></h2>
+<p>A random forest is <strong>just a collection of decision trees</strong>. The “random” is two-fold: <strong>random columns</strong> per tree (shown here) and optionally <strong>random rows</strong> (bootstrap). From X_train’s 8 columns, sample 3 (<code class="docutils literal notranslate"><span class="pre">X.sample(3,</span> <span class="pre">axis=1)</span></code>), fit a tree, predict X_test <em>using those same 3 columns</em>, store; repeat 100×; the <strong>row-wise average</strong> of all predictions is the forest’s prediction. One crippled 3-column tree has MAE ≈ $56k — worse than a full tree — but that’s the point: the constraint <strong>forces the model to use every column</strong> in different combinations, escaping the greedy single tree’s local minima. Averaging 100 of them: MAE <strong>drops from ~50k to ~36k</strong>, and the “MAE vs number of trees” plot glides downward before flattening. Up the columns to 5 → better still. <strong>Pros</strong>: robust, intuitive. <strong>Cons</strong>: nobody can <em>read</em> 500 trees, and runtime scales with estimators.</p>
+</section>
+<section id="putting-it-all-together-lr-vs-dtr-vs-rfr">
+<h2>4.6 Putting it all together: LR vs DTR vs RFR<a class="headerlink" href="#putting-it-all-together-lr-vs-dtr-vs-rfr" title="Link to this heading">#</a></h2>
+<p>Three models, one script, suffix-named variables (<code class="docutils literal notranslate"><span class="pre">_lr</span></code>, <code class="docutils literal notranslate"><span class="pre">_dtr</span></code>, <code class="docutils literal notranslate"><span class="pre">_rfr</span></code>): linear regression (interpretable, you specify the form), decision tree (single greedy pass; calm it with <code class="docutils literal notranslate"><span class="pre">min_samples_split=15</span></code>), and <code class="docutils literal notranslate"><span class="pre">RandomForestRegressor</span></code> (note the import: trees come <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">sklearn.tree</span></code>, forests <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">sklearn.ensemble</span></code> — and gradient boosting is sitting right there too). Metrics tell one story: <strong>RFR cuts MAE ~⅓ below the DTR</strong>, both crush the LR. Scatter plots tell it qualitatively: LR curves off the 45° line and predicts negatives (recode to 0 before the meeting!); DTR is sharp; RFR is tight-but-not-overfit on train <em>and</em> test. If your train scatter is a <em>perfect</em> 45° line and test is scatter-shot, “they’re going to call you a data science noob” — that perfection <em>is</em> the overfit.</p>
+</section>
+<section id="classification-trees-entropy-gini-gumballs">
+<h2>4.7 Classification trees: entropy, Gini &amp; gumballs<a class="headerlink" href="#classification-trees-entropy-gini-gumballs" title="Link to this heading">#</a></h2>
+<p>For classification, the split signal changes: instead of reducing standard deviation, <strong>minimize randomness</strong> measured by <strong>entropy</strong> or <strong>Gini</strong>, and pick the split that <strong>maximizes information gain</strong> (parent randomness − weighted child randomness). The gumball intuition: a node with 4 red / 0 blue is <strong>pure</strong> (entropy 0); 2 red / 2 blue is <strong>pure randomness</strong> (entropy 1 — think chemistry: chaos); 3/1 sits between (entropy 0.811, Gini 0.375). Formulas: <strong>entropy = −Σ p·log(p)</strong> (log of 1 is 0; log of 0 is handled by recoding); <strong>Gini = 1 − Σ p²</strong> (max 0.5 — double it to compare with entropy’s max of 1). They’re <em>similar but not identical</em> — Gini vs entropy trees can learn <strong>different logic with the same accuracy</strong>; scikit-learn’s default criterion is <strong>gini</strong>.</p>
+</section>
+<section id="the-first-split-in-a-decision-tree-classifier">
+<h2>4.8 The first split in a decision tree classifier<a class="headerlink" href="#the-first-split-in-a-decision-tree-classifier" title="Link to this heading">#</a></h2>
+<p>Tennis data: 14 days, four weather features, target play = yes/no (9 yes, 5 no — slightly imbalanced, so system entropy is <strong>0.94</strong>, not 1.0). For each candidate: compute each child’s entropy from its class probabilities, weight by sample size, subtract from 0.94. Outlook: sunny (3 no/2 yes → 0.971) and rainy (→ 0.764) → weighted 0.835 → <strong>gain 0.105</strong>. Temperature: 0.049. <strong>Humidity: 0.15</strong> — a ~50% purity advantage — humidity is split #1. Verify with <code class="docutils literal notranslate"><span class="pre">DecisionTreeClassifier(criterion=&quot;entropy&quot;,</span> <span class="pre">max_depth=1)</span></code>: the plotted node entropies (0.985, 0.592) and sample counts match your hand math exactly. (Bonus code joy: <code class="docutils literal notranslate"><span class="pre">%</span></code>-string substitution formats the probability printouts.)</p>
+</section>
+<section id="the-second-split-in-the-classifier">
+<h2>4.9 The second split in the classifier<a class="headerlink" href="#the-second-split-in-the-classifier" title="Link to this heading">#</a></h2>
+<p>Each humidity child becomes a parent. Left (high humidity, entropy 0.99): splitting on outlook yields a <strong>pure node</strong> (3 sunny records, all the same answer — entropy 0) against rainy’s 0.81 → <strong>gain 0.52</strong>, beating temperature (0.12) and wind (0.19 — which contains a perfectly <em>random</em> 2-vs-2 node). Right (normal humidity, 0.59): <strong>wind</strong> wins with 0.19 — powered by a <strong>pure node with n=4</strong> (a zero entropy carrying big weight in the average). Plot the depth-2 tree: humidity → outlook (left), wind (right) — every number matches. Exam skill: given a tree plot, reconstruct the entropies and gains by hand. Then the hyperparameters (same family as regression: criterion, max_depth, min_samples_leaf, max_features…) — and a first look at <strong>GridSearchCV</strong>: a parameter grid of 162 combinations × 5-fold CV = <strong>810 trees fit in ~5 seconds</strong>, returning the best accuracy (63%) and the winning hyperparameters.</p>
+</section>
+<section id="dtc-rfc-implementation-the-classification-shootout">
+<h2>4.10 DTC &amp; RFC implementation — the classification shootout<a class="headerlink" href="#dtc-rfc-implementation-the-classification-shootout" title="Link to this heading">#</a></h2>
+<p>Recode the CA-housing target at the <strong>median</strong> (high-value vs low-value homes — Dr. Dave’s real trick from insurance: when <em>claim amount</em> wouldn’t predict, <em>high-vs-low claim</em> delivered business value). Then three classifiers, four lines each: <strong>logistic regression</strong> (the interpretable baseline), <strong>decision tree classifier</strong> (visualize it — Gini 0 nodes are perfect splits; a Gini 0.5 leaf with one record of each class is the tree flailing), and <strong>random forest classifier</strong>. Watch the overfitting drama: with no constraints, DTC and RFC <strong>memorize the train partition</strong> (perfect confusion matrices) — don’t pat yourself on the back; set <code class="docutils literal notranslate"><span class="pre">min_samples_split=20</span></code> and re-run. Final classification reports: LR low-80s; DTC high-90s train / mid-80s test (still a bit of memorization); <strong>RFC high-80s/low-90s on test</strong> — the ensemble wins again. The missing piece — <em>which variables drive the model and how</em> — is interpretability, coming in Chapter 6.</p>
+<p>The from-scratch RFC (DS_42) mirrors the regressor: sample 3 random columns, fit a constrained DTC, store predictions, repeat 1,000×; <strong>average the predicted probabilities</strong> across trees (&gt;0.5 → class 1) and watch accuracy climb from one tree to ~94% by 15 trees, plateauing near 100 — past the plateau “you’re just wasting electricity.”</p>
+</section>
+<section id="gradient-boosting-weak-learners-on-residuals">
+<h2>4.11 Gradient boosting: weak learners on residuals<a class="headerlink" href="#gradient-boosting-weak-learners-on-residuals" title="Link to this heading">#</a></h2>
+<p>Three ensemble philosophies: a <strong>decision tree</strong> (one greedy pass), <strong>bagging</strong>/random forest (many parallel trees on random column subsets, averaged), and <strong>boosting</strong> — a <strong>sequential, additive</strong> chain where each new tree is fit on <strong>the residuals of the model so far</strong>. The loop: start with the <strong>mean-only model</strong>; compute residuals; fit a <em>very shallow</em> tree (<strong>a stump</strong> — depth 1–3, a “weak learner”) to predict those residuals; add its prediction (times a learning rate) to the running estimate; recompute residuals; repeat. Each round, the model <strong>focuses where the errors are biggest</strong> — that’s why boosting learns so effectively, and why left unchecked it will eventually memorize (the classic R animation: the red boosted curve slowly wrapping the data that a single blue tree can’t).</p>
+</section>
+<section id="boosting-as-curve-fitting">
+<h2>4.12 Boosting as curve fitting<a class="headerlink" href="#boosting-as-curve-fitting" title="Link to this heading">#</a></h2>
+<p>One X, one wiggly Y (five point-clouds between 0 and 50) — the goal is a model that <strong>threads the needle</strong> without touching every dot. Iteration 1: a depth-1 stump splits at x ≤ 29 → predictions 12.48 / 22.58; residuals scatter around zero but with structure. Fit the next stump <em>on those residuals</em> (split at 39: +2.04 / −8.15), <strong>add</strong> it to the running prediction — the red line grows a new step; residual clouds collapse toward the zero line. Loop 50 times and the red staircase becomes a supple nonlinear fit, loss dropping every epoch (310 → 302 → …); run it “for a million epochs” and it flattens completely (overfit). The additive secret in one sentence: <em>pseudo-residuals + previous prediction always leads back to y.</em></p>
+</section>
+<section id="boosting-on-a-structured-data-set-the-statquest-homage">
+<h2>4.13 Boosting on a structured data set (the StatQuest homage)<a class="headerlink" href="#boosting-on-a-structured-data-set-the-statquest-homage" title="Link to this heading">#</a></h2>
+<p>Six people, two features (height, gender), target = weight — small enough to watch every number. Setup: learning rate <strong>0.2</strong>, 10 iterations, F₀ = <strong>mean(y) = 71</strong>. Each round: pseudo-residuals rₜ = y − Fₜ; fit a depth-1 tree on (height, gender) → rₜ; its two leaf values (±γ) get scaled by the learning rate and <strong>added</strong>: Fₜ₊₁ = Fₜ + 0.2·γ. Watch row-by-row: 71 → 72 → 74… creeping toward the true 88; 71 → 69 → 68… toward 56. Not every row improves every round — boosting tolerates that, because the next tree chases wherever the residuals are now biggest. Loss falls monotonically on train. The learning rate is the brake: <strong>learn slowly, generalize better</strong>. (Credit where due: the weight example is a StatQuest homage — Dr. Dave is one of Josh Starmer’s 30,000 LinkedIn friends.)</p>
+<div class="seealso dropdown admonition">
+<p class="admonition-title">🔗 Notebooks for this chapter</p>
+<ul class="simple">
+<li><p><strong>DTR from scratch — tennis binary splits</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%201_%20DTR%20and%20RFR%20from%20Scratch/0_DTR_fromScratch_Tennis_BinarySplits.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%201_%20DTR%20and%20RFR%20from%20Scratch/0_DTR_fromScratch_Tennis_BinarySplits.ipynb">GitHub</a></p></li>
+<li><p><strong>Decision tree regressor — CA Housing</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%201_%20DTR%20and%20RFR%20from%20Scratch/1_DTR_CAHousing.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%201_%20DTR%20and%20RFR%20from%20Scratch/1_DTR_CAHousing.ipynb">GitHub</a></p></li>
+<li><p><strong>LR vs DTR vs RFR — CA Housing</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%201_%20DTR%20and%20RFR%20from%20Scratch/3_DTR_RFR_CAHousing.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%201_%20DTR%20and%20RFR%20from%20Scratch/3_DTR_RFR_CAHousing.ipynb">GitHub</a></p></li>
+<li><p><strong>DTC from scratch — tennis binary splits</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%202_%20DTC%20and%20RFC%20from%20Scratch/0_DTC_fromScratch_Tennis_BinarySplits.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%202_%20DTC%20and%20RFC%20from%20Scratch/0_DTC_fromScratch_Tennis_BinarySplits.ipynb">GitHub</a></p></li>
+<li><p><strong>Decision tree classifier — CA Housing</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%202_%20DTC%20and%20RFC%20from%20Scratch/1_DTC_CAHousing.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%202_%20DTC%20and%20RFC%20from%20Scratch/1_DTC_CAHousing.ipynb">GitHub</a></p></li>
+<li><p><strong>DTC vs RFC shootout</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%202_%20DTC%20and%20RFC%20from%20Scratch/3_DTC_RFC_BostonHousing.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%202_%20DTC%20and%20RFC%20from%20Scratch/3_DTC_RFC_BostonHousing.ipynb">GitHub</a></p></li>
+<li><p><strong>Gradient boosting regressor from scratch</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%203_%20GBR%20and%20GBC%20from%20Scratch/DTR_RFR_GBR_BostonHousing.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%203_%20GBR%20and%20GBC%20from%20Scratch/DTR_RFR_GBR_BostonHousing.ipynb">GitHub</a></p></li>
+<li><p><strong>Gradient boosting classifier from scratch</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%203_%20GBR%20and%20GBC%20from%20Scratch/DTC_RFC_GBC_BostonHousing.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Week%203_%20GBR%20and%20GBC%20from%20Scratch/DTC_RFC_GBC_BostonHousing.ipynb">GitHub</a></p></li>
+</ul>
+<p><em>Exercises, assignments &amp; extras:</em></p>
+<ul class="simple">
+<li><p><strong>Class exercise — tree models (blank)</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Hybrid_%20Tree_Based%20Models/Hybrid_TreeModels_blank.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Hybrid_%20Tree_Based%20Models/Hybrid_TreeModels_blank.ipynb">GitHub</a></p></li>
+<li><p><strong>Individual assignment M3.1</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Assignments/Individual%20Assignment%20M3_1%20%28DS%29.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Assignments/Individual%20Assignment%20M3_1%20%28DS%29.ipynb">GitHub</a></p></li>
+<li><p><strong>Individual assignment M3.2</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Assignments/Individual%20Assignment%20M3_2%20%28DS%29.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%203_%20Tree-Based%20Methods/Assignments/Individual%20Assignment%20M3_2%20%28DS%29.ipynb">GitHub</a></p></li>
+</ul>
+</div>
+</section>
+<section id="lecture-key-points">
+<h2>📌 Lecture key points<a class="headerlink" href="#lecture-key-points" title="Link to this heading">#</a></h2>
+<p><em>Distilled takeaways from the video lectures behind this chapter — click each to expand.</em></p>
+<div class="note dropdown admonition">
+<p class="admonition-title">Decision Tree Regressor from Scratch Part 1</p>
+<ul class="simple">
+<li><p>A tree = <strong>if-then statements</strong>: root → branches → terminal leaf = prediction.</p></li>
+<li><p><strong>White-box</strong> and fast; but <strong>greedy</strong> (one pass, local minima) and prone to artifact-fitting deep down (→ pruning, max_depth).</p></li>
+<li><p>Toy data: 14 days of binary weather features → number of golfers.</p></li>
+<li><p>Categorical features keep the split math simple; numeric columns would iterate every unique value.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Decision Tree Regressor from Scratch Part 2</p>
+<ul class="simple">
+<li><p><strong>Purity = low std</strong> within a node; baseline = <strong>global standard deviation</strong> (Φ = 9.32).</p></li>
+<li><p><strong>Information gain</strong> = Φ − (sample-weighted child stds); pick the split that maximizes it.</p></li>
+<li><p>Outlook: 5/14·7.78 + 9/14·9.13 → gain <strong>0.67</strong> — beats temperature’s 0.47.</p></li>
+<li><p>Verify with sklearn: node <code class="docutils literal notranslate"><span class="pre">squared_error</span></code> 83 → √83 = 9.13 = your hand math.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Decision Tree Regressor from Scratch Part 3</p>
+<ul class="simple">
+<li><p>After a split, <strong>each child is the new parent</strong> — its std is the new baseline for <code class="docutils literal notranslate"><span class="pre">sl</span></code>/<code class="docutils literal notranslate"><span class="pre">sr</span></code> subsets.</p></li>
+<li><p>Left: wind wins (2.58); right: a <strong>tie</strong> (4.2499…) → the tree <strong>picks at random</strong> (trees can differ run to run).</p></li>
+<li><p>Some candidate splits <em>increase</em> randomness — never chosen.</p></li>
+<li><p>Unlimited depth → leaves of n=1 → zero variance = <strong>overfitting</strong>; that’s why max_depth exists.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Practical Implementation of Decision Tree Regressor</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">DecisionTreeRegressor(min_samples_split=15)</span></code> — without it the 17k-row tree explodes.</p></li>
+<li><p>Know for interviews: criterion, max_depth, min_samples_split/leaf, <strong>max_features</strong> (all/sqrt/log2), random_state.</p></li>
+<li><p>Tree vs LR: R² 60s → 70s–90s, <strong>MAE halved</strong>; trees capture nonlinearity, never predict negative prices.</p></li>
+<li><p>Boston Housing is deprecated (AI-bias concerns) — California Housing from here on.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Random Forest from Scratch</p>
+<ul class="simple">
+<li><p>RF = many trees on <strong>random column subsets</strong> (± bootstrap rows), predictions <strong>averaged</strong>.</p></li>
+<li><p>One 3-column tree is <em>worse</em> (MAE 56k) — but the constraint <strong>forces every column into play</strong>.</p></li>
+<li><p>100 trees: MAE 50k → <strong>36k</strong>; more columns per tree → better; accuracy-vs-trees curve plateaus.</p></li>
+<li><p>Robust and accurate; but unreadable (500 trees) and slower.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Putting it all together — LR, DTR, RFR</p>
+<ul class="simple">
+<li><p>Trees from <code class="docutils literal notranslate"><span class="pre">sklearn.tree</span></code>; forests (and gradient boosting) from <strong><code class="docutils literal notranslate"><span class="pre">sklearn.ensemble</span></code></strong>.</p></li>
+<li><p>RFR cuts MAE ~⅓ vs DTR; both beat LR decisively.</p></li>
+<li><p>Recode negative price predictions to 0 before the meeting.</p></li>
+<li><p>A <em>perfect</em> train scatter + scattered test = overfit — “they’ll call you a data science noob.”</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Decision Tree Classification from Scratch</p>
+<ul class="simple">
+<li><p>Classification split signal: <strong>entropy</strong> (−Σ p·log p, max 1) or <strong>Gini</strong> (1 − Σ p², max 0.5).</p></li>
+<li><p>Gumballs: 4/0 = pure (0); 2/2 = pure randomness (1); 3/1 = 0.811.</p></li>
+<li><p>Maximize <strong>information gain</strong> = parent randomness − weighted child randomness.</p></li>
+<li><p>Gini vs entropy trees can reach the same accuracy via <strong>different logic</strong>; sklearn default = gini.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">A first split in a decision tree classifier</p>
+<ul class="simple">
+<li><p>System entropy 0.94 (9 yes / 5 no — imbalance ⇒ &lt; 1.0).</p></li>
+<li><p>Candidate gains: outlook 0.105, temperature 0.049, <strong>humidity 0.15</strong> → first split.</p></li>
+<li><p>Weighted child entropies mirror the regression recipe — only the metric changed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DecisionTreeClassifier(criterion=&quot;entropy&quot;,</span> <span class="pre">max_depth=1)</span></code> reproduces your hand math exactly.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">A second split in decision tree classifier</p>
+<ul class="simple">
+<li><p>Left (high humidity): outlook → a <strong>pure node</strong> (entropy 0) → gain <strong>0.52</strong>.</p></li>
+<li><p>Right (normal humidity): wind wins 0.19 — a zero-entropy node with <strong>n=4</strong> dominates the weighting.</p></li>
+<li><p>Exam skill: reconstruct entropies/gains from a plotted tree.</p></li>
+<li><p><strong>GridSearchCV</strong>: 162 combos × 5-fold = 810 trees in ~5s; returns best score + params.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">DTC Implementation</p>
+<ul class="simple">
+<li><p>Recode target at the <strong>median</strong> → balanced classes; same split/scale recipe as always.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">min_samples_split</span></code> ≈ 0.1–1% of rows is defendable logic for a boss or regulator.</p></li>
+<li><p>Read the tree: Gini 0 = perfect split; Gini 0.5 leaf with n=2 = noise.</p></li>
+<li><p>Train ≫ test (high-90s vs mid-80s) = still overfitting a little; tune the knobs.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Random forest classifier from scratch</p>
+<ul class="simple">
+<li><p>Loop: 3 random columns → constrained DTC → store predictions → repeat 1,000×.</p></li>
+<li><p><strong>Average the predicted probabilities</strong>; &gt;0.5 → 1. Watch per-row probabilities converge.</p></li>
+<li><p>Accuracy climbs with trees, plateaus (~15 trees ≈ 94%) — beyond the plateau “you’re wasting electricity.”</p></li>
+<li><p>Forces every column to participate — the antidote to a greedy, biased single pass.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">RFC implementation</p>
+<ul class="simple">
+<li><p>Three classifiers, four lines each: LR (baseline), DTC, RFC — suffix your variables.</p></li>
+<li><p>Unconstrained trees/forests <strong>memorize train</strong> — perfect confusion matrix is a warning, not a win.</p></li>
+<li><p>Final: LR low-80s, DTC mid-80s test, <strong>RFC high-80s/low-90s test</strong>.</p></li>
+<li><p>Next frontier: interpretability — <em>which</em> variables, used <em>how</em>.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">A quick introduction to gradient boosting regressor</p>
+<ul class="simple">
+<li><p>Three philosophies: single tree (greedy pass), <strong>bagging</strong> (parallel, averaged), <strong>boosting</strong> (sequential, additive).</p></li>
+<li><p>Boosting = shallow <strong>weak learners fit on the residuals</strong> of the model so far.</p></li>
+<li><p>Each round focuses where errors are biggest — powerful, and overfits if unchecked.</p></li>
+<li><p>Mean-only model → residuals → stump → add → repeat.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Boosting regressor with height, weight and gender</p>
+<ul class="simple">
+<li><p>F₀ = mean(y); each round: residuals → depth-1 tree → <strong>Fₜ₊₁ = Fₜ + lr·γ</strong> (lr = 0.2).</p></li>
+<li><p>Watch predictions creep toward truth row by row (71 → 72 → 74 → … → 88).</p></li>
+<li><p>Not every row improves each round — the next tree chases the biggest residuals.</p></li>
+<li><p><strong>Learning rate = the brake</strong>: learn slowly, generalize better.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Decision tree regressor with curve fitting</p>
+<ul class="simple">
+<li><p>Pseudo-residuals: y − ȳ; a tree on residuals, <strong>added back</strong>, always leads home to y.</p></li>
+<li><p>Stumps stack into a staircase that becomes a smooth nonlinear fit — residual clouds collapse to the zero line.</p></li>
+<li><p>Loss drops every epoch; infinite epochs = memorization.</p></li>
+<li><p>Boosting <strong>is</strong> curve fitting.</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="module-3-features-classification.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 3 — Feature Engineering &amp; Classification</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="module-5-imbalanced-data.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#decision-tree-regressor-the-idea">4.1 Decision tree regressor: the idea</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-first-split-purity-randomness-information-gain">4.2 The first split: purity, randomness &amp; information gain</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-second-split-ties-why-max-depth-matters">4.3 The second split, ties &amp; why max_depth matters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#practical-implementation-decisiontreeregressor">4.4 Practical implementation: DecisionTreeRegressor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#random-forest-from-scratch-a-for-loop">4.5 Random forest from scratch — a for loop</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#putting-it-all-together-lr-vs-dtr-vs-rfr">4.6 Putting it all together: LR vs DTR vs RFR</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classification-trees-entropy-gini-gumballs">4.7 Classification trees: entropy, Gini &amp; gumballs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-first-split-in-a-decision-tree-classifier">4.8 The first split in a decision tree classifier</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-second-split-in-the-classifier">4.9 The second split in the classifier</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dtc-rfc-implementation-the-classification-shootout">4.10 DTC &amp; RFC implementation — the classification shootout</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-boosting-weak-learners-on-residuals">4.11 Gradient boosting: weak learners on residuals</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boosting-as-curve-fitting">4.12 Boosting as curve fitting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boosting-on-a-structured-data-set-the-statquest-homage">4.13 Boosting on a structured data set (the StatQuest homage)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr. Dave Wanik · University of Connecticut (OPIM 3511)
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

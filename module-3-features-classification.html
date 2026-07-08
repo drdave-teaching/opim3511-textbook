@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Chapter 3 — Feature Engineering &amp; Classification &#8212; Business Data Analytics II: ML Fundamentals</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'module-3-features-classification';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Chapter 4 — Tree-Based Methods, From Scratch" href="module-4-tree-based-methods.html" />
+    <link rel="prev" title="Chapter 2 — Dirty Data &amp; Parametric Models" href="module-2-dirty-data-regression.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content">📈 <strong>OPIM 3511 · Business Data Analytics II: ML Fundamentals</strong> — draft course companion (work in progress)</div>
+</aside>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">Business Data Analytics II: ML Fundamentals</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="module-1-python-eda.html">Chapter 1 — Python Bootcamp &amp; EDA</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-2-dirty-data-regression.html">Chapter 2 — Dirty Data &amp; Parametric Models</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Chapter 3 — Feature Engineering &amp; Classification</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-4-tree-based-methods.html">Chapter 4 — Tree-Based Methods, From Scratch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-5-imbalanced-data.html">Chapter 5 — Imbalanced Data: Sampling &amp; SMOTE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="module-6-interpretation-pipelines.html">Chapter 6 — Interpretation, Pipelines &amp; the Art of Modeling</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/module-3-features-classification.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Chapter 3 — Feature Engineering & Classification</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-engineering-dimension-reduction-dummy-variables">3.1 Feature engineering, dimension reduction &amp; dummy variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polynomial-interaction-terms">3.2 Polynomial &amp; interaction terms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-of-pca">3.3 Implementation of PCA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-shootout-plain-vs-poly-vs-pca">3.4 Model shootout: plain vs poly vs PCA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classification-error-metrics">3.5 Classification error metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dave-s-trick-r-is-for-recall-row">3.6 Dave’s trick: R is for Recall, Row</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logistic-regression-on-ca-housing-soup-to-nuts">3.7 Logistic regression on CA Housing — soup to nuts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-of-cross-validation-techniques">3.8 Comparison of cross-validation techniques</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="chapter-3-feature-engineering-classification">
+<h1>Chapter 3 — Feature Engineering &amp; Classification<a class="headerlink" href="#chapter-3-feature-engineering-classification" title="Link to this heading">#</a></h1>
+<p>With the modeling framework in hand, we make it <em>richer</em> in two directions. First, <strong>feature engineering</strong> — expanding X with polynomial and interaction terms so models can find more nuanced patterns — and its mirror image, <strong>dimension reduction</strong> with PCA, which squeezes a bloated feature space back down. We referee the approaches in a head-to-head <strong>model shootout</strong>. Then the second kind of supervised learning: <strong>classification</strong> — logistic regression, the <strong>confusion matrix</strong>, precision/recall/F1 (plus Dr. Dave’s trick for never mixing them up), and finally <strong>cross-validation</strong> strategies that keep you from presenting a lucky draw of data to your boss.</p>
+<section id="feature-engineering-dimension-reduction-dummy-variables">
+<h2>3.1 Feature engineering, dimension reduction &amp; dummy variables<a class="headerlink" href="#feature-engineering-dimension-reduction-dummy-variables" title="Link to this heading">#</a></h2>
+<p>Two related ideas. <strong>Feature engineering</strong> <em>expands</em> X: raise features to powers (x², x³, √x) and multiply them together (<strong>interaction terms</strong> — x₁·x₂ pairwise, or deeper) so the model has more representations to fit on. <strong>Dimension reduction</strong> <em>shrinks</em> X: <strong>PCA</strong> keeps either a target percentage of variance (90/95/99%) or a fixed number of components — the model runs faster, at some cost in accuracy and interpretability.</p>
+<p>Setup on <strong>California Housing with the categorical column</strong> (20,640 rows × 10): drop the few rows missing <code class="docutils literal notranslate"><span class="pre">total_bedrooms</span></code>, then handle <code class="docutils literal notranslate"><span class="pre">ocean_proximity</span></code> — models need numbers, so <strong><code class="docutils literal notranslate"><span class="pre">pd.get_dummies()</span></code></strong> turns the five categories into five mutually-exclusive 0/1 columns (int8). Concatenate them on (safe <em>here</em> because nothing was shuffled — when in doubt, <strong>merge on a key</strong> instead), then <strong>drop the original categorical column</strong> (it’s now duplicative). 14 columns, all numeric, ready to split.</p>
+</section>
+<section id="polynomial-interaction-terms">
+<h2>3.2 Polynomial &amp; interaction terms<a class="headerlink" href="#polynomial-interaction-terms" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">sklearn.preprocessing</span> <span class="pre">import</span> <span class="pre">PolynomialFeatures</span></code>. On a toy 3×2 array, <code class="docutils literal notranslate"><span class="pre">degree=2</span></code> produces: <strong>1</strong> (a bias column you can drop), a, b, a², a·b, b² — and <code class="docutils literal notranslate"><span class="pre">degree=3</span></code> adds a³, a²b, ab², b³ (work through 4 and 5: 16 = a²·… , 80 = a²b, 100 = ab²… — the cheat-sheet comments in the notebook map every column). <strong><code class="docutils literal notranslate"><span class="pre">interaction_only=True</span></code></strong> returns just 1, a, b, a·b — and then the degree stops mattering. Applied to the real X: 13 columns → <strong>105 features</strong> (104 after dropping the bias) — a ~10× expansion in one line, which might help the fit <em>or</em> might introduce artifacts the model overfits (patterns that don’t generalize — only experimentation tells).</p>
+<p>The elegant subtlety: polynomial features are computed <strong>within each row</strong> — no information crosses rows — so unlike scaling, you can safely <code class="docutils literal notranslate"><span class="pre">fit_transform</span></code> on all of X <strong>before</strong> splitting. No leakage. (Then split, and min-max scale the usual way: fit on train, transform test.)</p>
+</section>
+<section id="implementation-of-pca">
+<h2>3.3 Implementation of PCA<a class="headerlink" href="#implementation-of-pca" title="Link to this heading">#</a></h2>
+<p>Picture three features as a 3-D <strong>point cloud</strong>: every house sits somewhere along the crime, tax, and pollution axes. PCA <strong>re-projects the coordinate system</strong> — threads a new axis through the direction of maximum information, then the next axis through the most <em>remaining</em> variance, and so on — letting you flatten 3-D to 2-D (or 104-D to 6-D) while keeping most of the information. Two flavors: <strong><code class="docutils literal notranslate"><span class="pre">PCA(n_components=0.95)</span></code></strong> keeps however many components explain 95% of variance (here: <strong>6</strong> — from 104!), or <strong><code class="docutils literal notranslate"><span class="pre">PCA(n_components=3)</span></code></strong> keeps exactly 3.</p>
+<p>Properties worth knowing: components come <strong>ordered by information</strong> (<code class="docutils literal notranslate"><span class="pre">explained_variance_ratio_</span></code>: 44%, 22%, 16%… summing six ≈ 0.95); they’re <strong>orthogonal</strong> (uncorrelated — nice for regression); keeping all 104 recovers 100% of the variance but defeats the point. When you have 1,000 predictors and 100 rows, you <em>must</em> shrink or you’ll overfit with all those degrees of freedom. And it’s a learned transformation on data — so <strong>fit on X_train, transform X_test</strong>.</p>
+</section>
+<section id="model-shootout-plain-vs-poly-vs-pca">
+<h2>3.4 Model shootout: plain vs poly vs PCA<a class="headerlink" href="#model-shootout-plain-vs-poly-vs-pca" title="Link to this heading">#</a></h2>
+<p>Freeze the algorithm (linear regression), vary the data — three flavors, same train/test rows in each: <strong>plain</strong> (min-max scaled), <strong>poly</strong> (104 features), <strong>PCA</strong> (6 components). Results: plain, R² ≈ 0.64 train and test — consistent. Poly: 0.71 on train, then a <strong>negative R² on test</strong> — the classic overfitting read… <em>until you look closer</em>. PCA: 0.59/0.56 — within ~10% of the raw data using <strong>6 columns instead of 104</strong> (imagine 13,000 features shrunk to six: faster training, easier deployment).</p>
+<p>The detective work is the best part: poly’s test scatter looked like trash — but the y-axis ran to <strong>10¹⁵</strong>. <em>One</em> catastrophically mispredicted observation (a linear-regression artifact) wrecked R², RMSE, and the plot. Fix the axis limits (same limits on train and test — always) and the remaining points hug the 45° line: <strong>poly didn’t fail; one outlier did</strong>. Practical morals: recode negative house-price predictions to zero; consider excluding the outlier and recomputing; a single observation can sink R² — that’s the <em>art</em> over the science.</p>
+</section>
+<section id="classification-error-metrics">
+<h2>3.5 Classification error metrics<a class="headerlink" href="#classification-error-metrics" title="Link to this heading">#</a></h2>
+<p>Classification predicts 0/1 (yes/no, survived/didn’t). Everyone loves <strong>accuracy</strong> — correct ÷ total — and a “90% accurate” model sells itself in a meeting. But the deeper story lives in the <strong>confusion matrix</strong>: actual × predicted on a 2×2 grid — <strong>true negatives</strong> (top-left), <strong>false positives</strong> (top-right), <strong>false negatives</strong> (bottom-left), <strong>true positives</strong> (bottom-right). <em>Memorize this layout immediately.</em> Rearranging those four cells generates an endless family of metrics:</p>
+<ul class="simple">
+<li><p><strong>Precision</strong> = TP / (TP + FP) — <em>when my model says “1”, how often is it actually a 1?</em></p></li>
+<li><p><strong>Recall</strong> = TP / (TP + FN) — <em>of all the actual 1s, how many did I capture?</em></p></li>
+<li><p><strong>F1</strong> = the harmonic combination of both — a fairer single number than accuracy, especially with <strong>imbalanced data</strong> (a 90%-zeros data set gives a do-nothing model 90% accuracy; F1 and <strong>balanced accuracy</strong> expose it).</p></li>
+</ul>
+<p>In scikit-learn: <code class="docutils literal notranslate"><span class="pre">confusion_matrix(y_true,</span> <span class="pre">y_pred)</span></code> (always actual, then predicted — same as every metric) and <strong><code class="docutils literal notranslate"><span class="pre">print(classification_report(...))</span></code></strong> for per-class precision/recall/F1 with support. First look: is the data <strong>on the diagonal</strong>? Off-diagonal-heavy or uniform cells = no skill. (The literature renames everything — sensitivity, specificity… Wikipedia’s confusion-matrix page is a zoo. Maybe one day: the Dr. Dave Skill Score.)</p>
+</section>
+<section id="dave-s-trick-r-is-for-recall-row">
+<h2>3.6 Dave’s trick: R is for Recall, Row<a class="headerlink" href="#dave-s-trick-r-is-for-recall-row" title="Link to this heading">#</a></h2>
+<p>How to never mix up precision and recall, keyed to scikit-learn’s confusion-matrix layout: <strong>R for Recall, R for Row</strong> — recall for the 1-class reads along the <em>row</em> of actual 1s: TP / (TP + FN), e.g. 8/(8+2) = 80%. Precision, by elimination, is the <strong>column</strong> of predicted 1s: TP / (TP + FP) = 8/(8+3). Same logic flips to the 0-class (every metric is relative to a class). Stop memorizing sentences; picture the grid.</p>
+</section>
+<section id="logistic-regression-on-ca-housing-soup-to-nuts">
+<h2>3.7 Logistic regression on CA Housing — soup to nuts<a class="headerlink" href="#logistic-regression-on-ca-housing-soup-to-nuts" title="Link to this heading">#</a></h2>
+<p>The punchline video — and it’s <em>short</em>, because you already know almost everything. Dr. Dave’s twist for teaching classification: <strong>recode the regression target</strong> — <code class="docutils literal notranslate"><span class="pre">np.where(medv</span> <span class="pre">&gt;</span> <span class="pre">median,</span> <span class="pre">1,</span> <span class="pre">0)</span></code> — using the <strong>median so the classes are balanced</strong> by construction. Then steal the entire regression notebook: X/y, split, min-max scale… the only changes are the <strong>target</strong>, the <strong>model</strong> (<code class="docutils literal notranslate"><span class="pre">LogisticRegression()</span></code> — consider naming it <code class="docutils literal notranslate"><span class="pre">model</span></code> so the recipe generalizes to any classifier), and the <strong>metrics</strong> (show a scatter plot for a classification model and “you’ll get laughed off the stage”). <code class="docutils literal notranslate"><span class="pre">.predict()</span></code> outputs 0/1, confusion-matrix-ready; <strong><code class="docutils literal notranslate"><span class="pre">.predict_proba()</span></code></strong> gives the underlying probabilities for ROC curves and threshold-tuning later.</p>
+<p>Read the classification report like an analyst: train ≈ 0.83 everywhere (balanced, ~83% on the diagonal); on test, work the cells by hand — recall(1) = 1425/(1425+319) = 0.82, precision(1) = 1425/(1425+279) = 0.84 — and tell the story: <em>“When we predict a sale, we’re right 84% of the time; we capture 82% of all actual sales.”</em> Focus on the <strong>weighted-average F1 and macro averages</strong> first, then dig into cells. And the honest framing: if all you can do is run this recipe, AutoML <em>will</em> take your job — the value is in interpretation, variable selection, and what the model means for business decisions.</p>
+</section>
+<section id="comparison-of-cross-validation-techniques">
+<h2>3.8 Comparison of cross-validation techniques<a class="headerlink" href="#comparison-of-cross-validation-techniques" title="Link to this heading">#</a></h2>
+<p>The novice trap: split once, get R² = 0.9, present it — then re-run with a different seed and watch it collapse to 0.7. That first number was a <strong>lucky pull</strong>. Five strategies to know your model’s <em>true</em> performance:</p>
+<ol class="arabic simple">
+<li><p><strong>Random holdout</strong> — what you’ve done all along (MAE ≈ $49k here).</p></li>
+<li><p><strong>K-fold CV</strong> — shuffle X_train into k uniform folds; each takes a turn as validation. Five MAEs (48–51k) → report the <strong>mean</strong>; hand-coded with a for loop first so the API isn’t magic.</p></li>
+<li><p><strong>10× repeated k-fold</strong> — two nested loops (repeats outer, folds inner), <strong>shuffling between repeats</strong>; 50 realizations of MAE, 48–52k. Report the mean (statisticians like ≥30 observations); or a percentile: “90% sure MAE ≤ $51k.” The scikit-learn shortcut (<code class="docutils literal notranslate"><span class="pre">RepeatedKFold</span></code> + <code class="docutils literal notranslate"><span class="pre">cross_val_score</span></code>) returns <strong>negative</strong> scores — sklearn makes every metric something to <em>minimize</em>, so −48,000 beats −52,000.</p></li>
+<li><p><strong>Leave-one-out</strong> — 16,346 rows = 16,346 models, each tested on a single held-out row (no shuffling; the <code class="docutils literal notranslate"><span class="pre">~</span></code> complement indexes the rest). Overkill but maximally robust — “I tested on every person individually.”</p></li>
+<li><p><strong>Leave-one-group-out</strong> — hold out one <em>category</em> (e.g., train on four <code class="docutils literal notranslate"><span class="pre">ocean_proximity</span></code> groups, test on Near Bay). Tests <strong>generalizability to unseen groups</strong>; if one group fails badly, it needs its own model or extra care.</p></li>
+</ol>
+<p>Along the way you meet <strong>hyperparameter tuning</strong> — using CV folds to pick each algorithm’s knobs (tree depth, feature counts) — the bridge to the next chapter.</p>
+<div class="seealso dropdown admonition">
+<p class="admonition-title">🔗 Notebooks for this chapter</p>
+<ul class="simple">
+<li><p><strong>Polynomial &amp; interaction terms from scratch</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%203_%20Feature%20Engineering%20and%20Advanced%20Linear%20Models/5_Polynomial_InteractionTerms_scratch.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%203_%20Feature%20Engineering%20and%20Advanced%20Linear%20Models/5_Polynomial_InteractionTerms_scratch.ipynb">GitHub</a></p></li>
+<li><p><strong>Splines</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%203_%20Feature%20Engineering%20and%20Advanced%20Linear%20Models/splines.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%203_%20Feature%20Engineering%20and%20Advanced%20Linear%20Models/splines.ipynb">GitHub</a></p></li>
+<li><p><strong>Logistic regression — general modeling framework</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/2_Logistic_General%20Modeling%20Framework.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/2_Logistic_General%20Modeling%20Framework.ipynb">GitHub</a></p></li>
+<li><p><strong>Classification error metrics</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/2a_Classification%20Error%20Metrics.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/2a_Classification%20Error%20Metrics.ipynb">GitHub</a></p></li>
+<li><p><strong>Cross-validation techniques</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/3_CrossValidation.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Week%202_%20Linear%20Models/3_CrossValidation.ipynb">GitHub</a></p></li>
+</ul>
+<p><em>Exercises, assignments &amp; extras:</em></p>
+<ul class="simple">
+<li><p><strong>Assignment — Fall 2022</strong>   <a class="reference external" href="https://colab.research.google.com/github/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Assignments/Fall%202022/DS_Assignment2.ipynb"><img alt="Colab" src="https://colab.research.google.com/assets/colab-badge.svg" /></a>   <a class="reference external" href="https://github.com/drdave-teaching/OPIM3511-notebooks/blob/master/Module%202_%20Dirty%20Data%20and%20Parametric%20Models/Assignments/Fall%202022/DS_Assignment2.ipynb">GitHub</a></p></li>
+</ul>
+</div>
+</section>
+<section id="lecture-key-points">
+<h2>📌 Lecture key points<a class="headerlink" href="#lecture-key-points" title="Link to this heading">#</a></h2>
+<p><em>Distilled takeaways from the video lectures behind this chapter — click each to expand.</em></p>
+<div class="note dropdown admonition">
+<p class="admonition-title">Overview of Feature Engineering and Dimension Reduction</p>
+<ul class="simple">
+<li><p><strong>Feature engineering expands X</strong> (powers, roots, interaction terms); <strong>PCA shrinks it</strong> (by % variance or component count).</p></li>
+<li><p>Categorical columns → <strong><code class="docutils literal notranslate"><span class="pre">pd.get_dummies()</span></code></strong>: mutually-exclusive 0/1 columns; drop the original.</p></li>
+<li><p>Concat is safe only when nothing shuffled — else <strong>merge on a key</strong>.</p></li>
+<li><p>CA Housing with <code class="docutils literal notranslate"><span class="pre">ocean_proximity</span></code>: 20,640 × 10 → 14 numeric columns.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Implementation of Polynomial and Interaction Terms</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PolynomialFeatures(degree=2)</span></code>: 1, a, b, a², ab, b²; <strong><code class="docutils literal notranslate"><span class="pre">interaction_only=True</span></code></strong> → just products (degree stops mattering).</p></li>
+<li><p>13 columns → <strong>105 features</strong> in one line; drop the all-1s bias column.</p></li>
+<li><p>More representations may help — or introduce <strong>artifacts the model overfits</strong>.</p></li>
+<li><p>Row-contained math = <strong>no leakage</strong>: safe to transform before splitting (unlike scaling).</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Implementation of PCA</p>
+<ul class="simple">
+<li><p>PCA <strong>re-projects the coordinate system</strong> through the directions of maximum variance (point-cloud intuition).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PCA(0.95)</span></code> → keep components covering 95% of variance (104 → <strong>6</strong>); or fix <code class="docutils literal notranslate"><span class="pre">n_components</span></code>.</p></li>
+<li><p>Components are <strong>ordered</strong> (44%, 22%, 16%…) and <strong>orthogonal</strong> (uncorrelated).</p></li>
+<li><p>Learned on data → <strong>fit on train, transform test</strong>; the point is a <em>smaller</em> space.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Model Shootout with Poly vs PCA!</p>
+<ul class="simple">
+<li><p>Freeze the algorithm, vary the data: plain 0.64/0.64 · poly 0.71/negative · PCA 0.59/0.56 with <strong>6 columns</strong>.</p></li>
+<li><p>The “overfit” poly model was really <strong>one 10¹⁵ outlier</strong> wrecking R² and the plot.</p></li>
+<li><p>Fix axis limits (same on train/test), inspect, consider excluding the outlier — art over science.</p></li>
+<li><p>Recode impossible predictions (negative house prices → 0).</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Classification Error Metrics</p>
+<ul class="simple">
+<li><p>Confusion matrix layout (<strong>memorize</strong>): TN top-left, FP top-right, FN bottom-left, TP bottom-right.</p></li>
+<li><p><strong>Precision</strong> = TP/(TP+FP) — “when I say 1, am I right?”; <strong>Recall</strong> = TP/(TP+FN) — “did I capture the 1s?”</p></li>
+<li><p><strong>F1</strong> and <strong>balanced accuracy</strong> beat raw accuracy under class imbalance.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">confusion_matrix(y_true,</span> <span class="pre">y_pred)</span></code>; <strong><code class="docutils literal notranslate"><span class="pre">print(classification_report(...))</span></code></strong>; look at the diagonal first.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Dave’s tip for memorizing classification error metrics</p>
+<ul class="simple">
+<li><p><strong>R is for Recall, R is for Row</strong> — recall reads along the actual-class row: TP/(TP+FN).</p></li>
+<li><p>Precision is then the <strong>column</strong> of predictions: TP/(TP+FP).</p></li>
+<li><p>Works for either class — every metric is class-relative.</p></li>
+<li><p>Picture the grid; don’t memorize sentences.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Logistic Regression on CA Housing</p>
+<ul class="simple">
+<li><p>Recode a regression target at the <strong>median</strong> → balanced binary classes (<code class="docutils literal notranslate"><span class="pre">np.where</span></code>).</p></li>
+<li><p>Steal the regression recipe; change only target, model (<code class="docutils literal notranslate"><span class="pre">LogisticRegression</span></code>), metrics.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">.predict()</span></code> → 0/1; <strong><code class="docutils literal notranslate"><span class="pre">.predict_proba()</span></code></strong> → probabilities (ROC/thresholds later).</p></li>
+<li><p>Tell the story: precision = “right 84% of the time we call a sale”; recall = “captured 82% of sales.” AutoML takes the mechanical part — interpretation is your value.</p></li>
+</ul>
+</div>
+<div class="note dropdown admonition">
+<p class="admonition-title">Comparison of Cross-Validation Techniques</p>
+<ul class="simple">
+<li><p>One split can be a <strong>lucky pull</strong> — 0.9 today, 0.7 tomorrow.</p></li>
+<li><p><strong>K-fold</strong>, <strong>10× repeated k-fold</strong> (shuffle between repeats; ~50 MAEs → report the mean), <strong>leave-one-out</strong> (n models), <strong>leave-one-group-out</strong> (generalizability to unseen categories).</p></li>
+<li><p>sklearn returns <strong>negative scores</strong> — everything minimizes; −48k beats −52k.</p></li>
+<li><p>CV folds power <strong>hyperparameter tuning</strong> (depth, feature counts…).</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="module-2-dirty-data-regression.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Chapter 2 — Dirty Data &amp; Parametric Models</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="module-4-tree-based-methods.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Chapter 4 — Tree-Based Methods, From Scratch</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#feature-engineering-dimension-reduction-dummy-variables">3.1 Feature engineering, dimension reduction &amp; dummy variables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polynomial-interaction-terms">3.2 Polynomial &amp; interaction terms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#implementation-of-pca">3.3 Implementation of PCA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#model-shootout-plain-vs-poly-vs-pca">3.4 Model shootout: plain vs poly vs PCA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classification-error-metrics">3.5 Classification error metrics</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dave-s-trick-r-is-for-recall-row">3.6 Dave’s trick: R is for Recall, Row</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logistic-regression-on-ca-housing-soup-to-nuts">3.7 Logistic regression on CA Housing — soup to nuts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparison-of-cross-validation-techniques">3.8 Comparison of cross-validation techniques</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lecture-key-points">📌 Lecture key points</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Dr. Dave Wanik · University of Connecticut (OPIM 3511)
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
